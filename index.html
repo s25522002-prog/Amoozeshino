@@ -1,82 +1,307 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>آموزشینو | پلتفرم هوشمند آموزش، ویدیو و نمونه سوال</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Vazirmatn -->
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آموزشینو | دنیای یادگیری</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap');
+:root{--bg:#f7f7fc;--card:#fff;--ink:#25233b;--muted:#85839a;--purple:#7455e8;--pink:#e66bb2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma;scroll-behavior:smooth}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+header{height:75px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;box-shadow:0 3px 20px #3020600b;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:800;color:var(--purple)}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;color:#55536b;font-size:14px}
+.actions{display:flex;gap:8px}
+.btn{padding:11px 17px;border-radius:12px;background:#eeeafa;color:var(--purple)}
+.mainbtn{background:linear-gradient(120deg,var(--purple),#a46be9);color:white;box-shadow:0 7px 20px #7455e833}
+.hero{margin:28px 5%;padding:65px 7%;border-radius:28px;background:linear-gradient(120deg,#34246d,#7956d9 65%,#bd83d9);color:white;display:flex;align-items:center;justify-content:space-between;overflow:hidden;min-height:310px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.5;margin:8px 0}
+.hero p{color:#e8defe;line-height:2}
+.hero-art{font-size:130px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 20px 25px #21104477)}
+@keyframes float{50%{transform:translateY(-17px) rotate(5deg)}}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+section{padding:28px 6%;animation:appear .6s ease}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.heading h2{margin:0;font-size:24px}
+.heading p{color:var(--muted);margin:5px 0}
+.search{width:min(360px,100%);padding:13px 17px;border:1px solid #e8e4f2;border-radius:13px;background:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.card{background:white;border:1px solid #efedf5;border-radius:18px;padding:18px;transition:.25s;box-shadow:0 5px 18px #2e205008}
+.card:hover{transform:translateY(-5px);box-shadow:0 13px 30px #4a32801a}
+.subject-icon{height:95px;border-radius:14px;background:linear-gradient(135deg,#eee8ff,#fce9f4);display:grid;place-items:center;font-size:43px}
+.card h3{margin:12px 0 4px}
+.muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;background:#f0ebff;color:#7455e8;padding:5px 10px;border-radius:30px;font-size:12px}
+.card button{margin-top:12px}
+.panel{background:white;border:1px solid #eeeaf5;border-radius:20px;padding:22px;margin:15px 0}
+.panel h2{margin-top:0}
+input,select,textarea{width:100%;padding:12px;border:1px solid #e4e0ed;border-radius:11px;background:#fff;outline:none;margin:5px 0 12px}
+input:focus,textarea:focus,select:focus{border-color:var(--purple)}
+label{font-size:13px;color:#656177}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hidden{display:none!important}
+.item{padding:14px;border-bottom:1px solid #eeeaf5;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item:last-child{border:0}
+.danger{background:#ffeded;color:#c34242}
+footer{background:#211b3d;color:white;padding:35px 7%;margin-top:40px}
+footer p{color:#c9c2dc}
+dialog{border:0;border-radius:20px;padding:25px;width:min(440px,93%);box-shadow:0 20px 80px #17102c66}
+dialog::backdrop{background:#17102c99;backdrop-filter:blur(4px)}
+dialog h2{margin-top:0}
+.close{float:left;background:#f1eff7;border-radius:9px;padding:5px 12px}
+.notice{background:#f2efff;padding:15px;border-radius:12px;color:#5e4b9e;line-height:2}
+footer a{color:#d8c8ff}
+@media(max-width:700px){nav{display:none}.hero{padding:35px 7%;min-height:240px}.hero-art{font-size:75px}.formgrid{grid-template-columns:1fr}.heading{align-items:stretch;flex-direction:column}.actions .btn{padding:9px;font-size:12px}}
+</style>
+</head>
+<body>
 
-  <style>
-    * { font-family: 'Vazirmatn', sans-serif; }
-    html { scroll-behavior: smooth; }
+<header>
+<div class="logo">✦ آموزشینو</div>
+<nav>
+<a href="#home">خانه</a>
+<a href="#grades">پایه‌ها</a>
+<a href="#content">آموزش‌ها</a>
+<a href="#support">پشتیبانی</a>
+</nav>
+<div class="actions">
+<button class="btn" id="loginBtn">ورود</button>
+<button class="btn mainbtn" id="signupBtn">ثبت‌نام</button>
+<button class="btn hidden" id="accountBtn">حساب من</button>
+</div>
+</header>
 
-    /* گرادیانت متحرک بخش Hero */
-    .animated-hero {
-      background: linear-gradient(-45deg, #0f172a, #1e1b4b, #0e7490, #312e81);
-      background-size: 400% 400%;
-      animation: gradientShift 12s ease infinite;
-    }
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
+<main id="home">
+<div class="hero">
+<div>
+<span class="pill">یادگیری آسان‌تر از همیشه</span>
+<h1>با آموزشینو،<br>یادگیری را شروع کن!</h1>
+<p>نمونه‌سؤال، فیلم آموزشی، پاسخ تشریحی و جزوه‌های درسی در یک جا.</p>
+<button class="btn mainbtn" onclick="document.querySelector('#grades').scrollIntoView({behavior:'smooth'})">شروع یادگیری ←</button>
+</div>
+<div class="hero-art">📚</div>
+</div>
 
-    /* اشکال شناور در پس‌زمینه */
-    .floating-blob {
-      animation: floatBlob 8s ease-in-out infinite;
-    }
-    .floating-blob-delay {
-      animation: floatBlob 10s ease-in-out infinite reverse;
-    }
-    @keyframes floatBlob {
-      0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
-      50% { transform: translateY(-25px) translateX(15px) scale(1.06); }
-    }
+<section id="grades">
+<div class="heading"><div><h2>پایه تحصیلی</h2><p>پایه موردنظرت را انتخاب کن</p></div></div>
+<div class="grid" id="gradeGrid">
+<div class="card" onclick="chooseGrade('هفتم')"><div class="subject-icon">🎒</div><h3>پایه هفتم</h3><p class="muted">آموزش و نمونه‌سؤال</p></div>
+<div class="card" onclick="chooseGrade('هشتم')"><div class="subject-icon">📘</div><h3>پایه هشتم</h3><p class="muted">آموزش و نمونه‌سؤال</p></div>
+<div class="card" onclick="chooseGrade('نهم')"><div class="subject-icon">🎓</div><h3>پایه نهم</h3><p class="muted">آموزش و نمونه‌سؤال</p></div>
+<div class="card" onclick="chooseGrade('دهم')"><div class="subject-icon">📚</div><h3>پایه دهم</h3><p class="muted">آموزش و نمونه‌سؤال</p></div>
+</div>
+</section>
 
-    /* انیمیشن ورود نرم کارت‌ها */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up {
-      animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+<section id="content">
+<div class="heading">
+<div><h2>کتابخانه آموزشینو</h2><p id="selectedGrade">همه آموزش‌ها</p></div>
+<input class="search" id="search" placeholder="جست‌وجوی درس، عنوان یا پایه...">
+</div>
+<div class="grid" id="contentGrid"></div>
+</section>
 
-    /* افکت هاور کارت‌های محتوا */
-    .card-hover {
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .card-hover:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.15);
-    }
+<section id="account" class="hidden">
+<div class="panel">
+<h2>👤 پنل کاربری من</h2>
+<div id="profileInfo"></div>
+<h3>🎫 تیکت‌های پشتیبانی من</h3>
+<button class="btn mainbtn" onclick="newTicket()">ارسال تیکت جدید</button>
+<div id="myTickets"></div>
+</div>
+</section>
 
-    /* پالس نرم برای دکمه گفتینو */
-    @keyframes softPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-      50% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
-    }
-    .pulse-btn {
-      animation: softPulse 2.4s infinite;
-    }
+<section id="admin" class="hidden">
+<div class="panel">
+<h2>👑 پنل مدیریت آموزشینو</h2>
+<p class="muted" id="adminWelcome"></p>
+<div class="grid">
+<button class="btn mainbtn" onclick="showAdmin('addContent')">➕ افزودن آموزش و نمونه‌سؤال</button>
+<button class="btn mainbtn" onclick="showAdmin('users')">👥 مدیریت کاربران</button>
+<button class="btn mainbtn" onclick="showAdmin('tickets')">🎫 مدیریت تیکت‌ها</button>
+<button class="btn mainbtn" onclick="showAdmin('roles')">🏷️ مدیریت رنک‌ها</button>
+<button class="btn mainbtn" onclick="showAdmin('support')">💬 تنظیم پشتیبانی گفتینو</button>
+</div>
+<div id="adminArea" class="panel" style="margin-top:20px">
+انتخاب کن می‌خواهی کدام قسمت را مدیریت کنی.
+</div>
+</div>
+</section>
 
-    /* انیمیشن مودال */
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.94); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    .modal-pop {
-      animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+<section id="support">
+<div class="panel">
+<h2>💬 پشتیبانی آموزشینو</h2>
+<p>اگر سؤالی داری، برای ما تیکت ارسال کن.</p>
+<button class="btn mainbtn" onclick="newTicket()">ارسال تیکت پشتیبانی</button>
+<h3>گفتگوی آنلاین با گفتینو</h3>
+<p class="muted">برای فعال‌کردن گفتینو، کد نصب اختصاصی را از پنل گفتینو دریافت کن.</p>
+<div class="notice">راهنما: وارد حساب گفتینو شو، سایت خودت را ثبت کن، کد نصب ویجت را دریافت کن و آن را قبل از بسته‌شدن تگ <b>body</b> در فایل index.html قرار بده. فقط کد رسمی حساب خودت را استفاده کن.</div>
+<a href="https://www.goftino.com/" target="_blank" rel="noopener">ورود به سایت گفتینو ↗</a>
+</div>
+</section>
+</main>
 
-    /* اسکرول بار سفارشی */
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
-    ::-webkit
+<footer>
+<h2>✦ آموزشینو</h2>
+<p>همراه تو در مسیر یادگیری و پیشرفت.</p>
+<p>تمام حقوق این وب‌سایت محفوظ است.</p>
+</footer>
+
+<dialog id="authDialog">
+<button class="close" onclick="authDialog.close()">×</button>
+<h2 id="authTitle">ثبت‌نام در آموزشینو</h2>
+<form id="authForm">
+<div id="signupFields">
+<label>نام</label><input id="firstName" required placeholder="نام">
+<label>نام خانوادگی</label><input id="lastName" required placeholder="نام خانوادگی">
+<label>شماره موبایل</label><input id="phone" type="tel" required placeholder="09xxxxxxxxx">
+</div>
+<label>ایمیل</label><input id="email" type="email" required placeholder="example@email.com">
+<label>رمز عبور</label><input id="password" type="password" required minlength="6" placeholder="حداقل ۶ کاراکتر">
+<button class="btn mainbtn" style="width:100%" id="authSubmit">ثبت‌نام</button>
+<p id="authMessage" class="muted"></p>
+</form>
+</dialog>
+
+<dialog id="ticketDialog">
+<button class="close" onclick="ticketDialog.close()">×</button>
+<h2>ارسال تیکت پشتیبانی</h2>
+<form id="ticketForm">
+<label>موضوع</label><input id="ticketSubject" required>
+<label>متن پیام</label><textarea id="ticketText" rows="5" required></textarea>
+<button class="btn mainbtn">ارسال تیکت</button>
+</form>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const get=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};
+const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+let users=get('am_users',[]),contents=get('am_contents',[]),tickets=get('am_tickets',[]),roles=get('am_roles',['مالک','مدیر','نویسنده','کاربر']);
+let current=get('am_current',null),authMode='signup',gradeFilter='';
+
+function user(){return users.find(u=>u.email===current)}
+function isOwner(){return !!user()&&user().role==='مالک'}
+function isManager(){return !!user()&&['مالک','مدیر'].includes(user().role)}
+function refresh(){
+users=get('am_users',[]);contents=get('am_contents',[]);tickets=get('am_tickets',[]);
+let u=user();
+$('loginBtn').classList.toggle('hidden',!!u);
+$('signupBtn').classList.toggle('hidden',!!u);
+$('accountBtn').classList.toggle('hidden',!u);
+$('account').classList.toggle('hidden',!u);
+$('admin').classList.toggle('hidden',!isManager());
+if(u){
+$('accountBtn').textContent='سلام '+u.first;
+$('profileInfo').textContent=u.first+' '+u.last+' | '+u.email+' | '+u.role;
+$('adminWelcome').textContent='خوش آمدید '+u.first+'؛ نقش شما: '+u.role;
+showMyTickets();
+}
+renderContent();
+}
+function openAuth(mode){
+authMode=mode;
+$('authTitle').textContent=mode==='signup'?'ثبت‌نام در آموزشینو':'ورود به آموزشینو';
+$('authSubmit').textContent=mode==='signup'?'ساخت حساب':'ورود';
+$('signupFields').classList.toggle('hidden',mode==='login');
+$('firstName').required=mode==='signup';$('lastName').required=mode==='signup';$('phone').required=mode==='signup';
+$('authMessage').textContent='';
+$('authDialog').showModal();
+}
+$('signupBtn').onclick=()=>openAuth('signup');
+$('loginBtn').onclick=()=>openAuth('login');
+$('accountBtn').onclick=()=>{$('account').scrollIntoView({behavior:'smooth'});};
+$('authForm').onsubmit=e=>{
+e.preventDefault();
+const email=$('email').value.trim().toLowerCase(),password=$('password').value;
+if(authMode==='signup'){
+if(users.some(u=>u.email===email)){ $('authMessage').textContent='این ایمیل قبلاً ثبت شده است.';return;}
+let owner=users.length===0;
+let u={id:Date.now(),first:$('firstName').value,last:$('lastName').value,phone:$('phone').value,email,password,role:owner?'مالک':'کاربر'};
+users.push(u);save('am_users',users);current=email;save('am_current',current);
+alert(owner?'تبریک! در این نسخه نمایشی اولین حساب، مالک شده است.':'ثبت‌نام با موفقیت انجام شد.');
+}else{
+let u=users.find(x=>x.email===email&&x.password===password);
+if(!u){$('authMessage').textContent='ایمیل یا رمز عبور اشتباه است.';return;}
+current=email;save('am_current',current);
+}
+$('authDialog').close();refresh();
+};
+function logout(){current=null;save('am_current',null);refresh();}
+function chooseGrade(g){gradeFilter=g;$('selectedGrade').textContent='نمایش مطالب پایه '+g;renderContent();$('content').scrollIntoView({behavior:'smooth'});}
+function renderContent(){
+let q=$('search').value.toLowerCase();
+let list=contents.filter(c=>(!gradeFilter||c.grade===gradeFilter)&&(`${c.title} ${c.subject} ${c.grade} ${c.type}`).toLowerCase().includes(q));
+$('contentGrid').innerHTML=list.length?list.map(c=>`<article class="card"><div class="subject-icon">${c.type==='ویدیو'?'🎬':c.type==='نمونه‌سؤال'?'📝':'📖'}</div><span class="pill">${safe(c.grade)} · ${safe(c.type)}</span><h3>${safe(c.title)}</h3><p class="muted">${safe(c.subject)}</p><button class="btn mainbtn" onclick="openContent(${c.id})">مشاهده مطلب</button></article>`).join(''):'<div class="panel">هنوز محتوایی اضافه نشده است. به‌زودی مطالب جدید منتشر می‌شود.</div>';
+}
+$('search').oninput=renderContent;
+function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openContent(id){
+let c=contents.find(x=>x.id===id);if(!c)return;
+let win=window.open('','_blank');
+if(!win){alert('نمایش مطلب مسدود شد؛ اجازه بازشدن پنجره را بده.');return;}
+win.document.write(`<html lang="fa" dir="rtl"><meta charset="utf-8"><title>${safe(c.title)}</title><body style="font-family:Tahoma;padding:30px;background:#f7f7fc"><h2>${safe(c.title)}</h2><p>${safe(c.grade)} - ${safe(c.subject)}</p><p>${safe(c.description||'')}</p><p><a href="${safe(c.url)}" target="_blank">بازکردن لینک آموزش / دانلود</a></p></body></html>`);
+}
+function showAdmin(which){
+if(!isManager())return;
+let area=$('adminArea');
+if(which==='addContent'){
+area.innerHTML=`<h3>افزودن محتوا</h3><form id="contentForm">
+<label>عنوان</label><input id="cTitle" required>
+<div class="formgrid"><div><label>پایه</label><select id="cGrade"><option>هفتم</option><option>هشتم</option><option>نهم</option><option>دهم</option><option>یازدهم</option><option>دوازدهم</option></select></div>
+<div><label>نوع محتوا</label><select id="cType"><option>ویدیو</option><option>نمونه‌سؤال</option><option>گام‌به‌گام</option><option>جزوه</option><option>آزمون</option></select></div></div>
+<label>نام درس</label><input id="cSubject" required>
+<label>لینک ویدیو، فایل یا مطلب</label><input id="cUrl" type="url" required placeholder="https://...">
+<label>توضیحات</label><textarea id="cDescription"></textarea>
+<button class="btn mainbtn">انتشار محتوا</button></form>
+<h3>مطالب منتشرشده</h3><div id="adminContentList"></div>`;
+$('contentForm').onsubmit=e=>{e.preventDefault();contents.push({id:Date.now(),title:$('cTitle').value,grade:$('cGrade').value,type:$('cType').value,subject:$('cSubject').value,url:$('cUrl').value,description:$('cDescription').value});save('am_contents',contents);renderContent();showAdmin('addContent');};
+$('adminContentList').innerHTML=contents.map(c=>`<div class="item">${safe(c.title)} <button class="btn danger" onclick="deleteContent(${c.id})">حذف</button></div>`).join('');
+}
+if(which==='users'){
+area.innerHTML='<h3>کاربران</h3>'+users.map(u=>`<div class="item"><span>${safe(u.first)} ${safe(u.last)} — ${safe(u.email)} <span class="pill">${safe(u.role)}</span></span><button class="btn" onclick="changeRole(${u.id})">تغییر نقش</button></div>`).join('');
+}
+if(which==='roles'){
+area.innerHTML=`<h3>مدیریت نقش‌ها</h3><p class="muted">نقش‌های موجود: ${roles.map(safe).join('، ')}</p><input id="newRole" placeholder="نام نقش جدید"><button class="btn mainbtn" onclick="addRole()">افزودن نقش</button>`;
+}
+if(which==='tickets'){
+area.innerHTML='<h3>تیکت‌های کاربران</h3>'+tickets.map(t=>`<div class="panel"><b>${safe(t.subject)}</b><p>${safe(t.text)}</p><small>${safe(t.email)} · ${safe(t.status)}</small><textarea id="reply${t.id}" placeholder="پاسخ مدیر"></textarea><button class="btn mainbtn" onclick="replyTicket(${t.id})">ارسال پاسخ</button></div>`).join('')||'تیکتی وجود ندارد.';
+}
+if(which==='support'){
+area.innerHTML=`<h3>راهنمای اتصال گفتینو</h3><p>۱. وارد پنل گفتینو شو و سایتت را ثبت کن.</p><p>۲. کد نصب اختصاصی ویجت را دریافت کن.</p><p>۳. کد را قبل از تگ پایانی body در index.html قرار بده.</p><p>۴. تغییرات را در GitHub ذخیره کن و سایت را تازه‌سازی کن.</p><a href="https://www.goftino.com/" target="_blank">ورود به گفتینو ↗</a><div class="notice">کد نصب گفتینو باید از حساب خودت دریافت شود؛ لینک معمولی سایت جایگزین کد نصب نیست.</div>`;
+}
+}
+function deleteContent(id){contents=contents.filter(c=>c.id!==id);save('am_contents',contents);renderContent();showAdmin('addContent');}
+function addRole(){let r=$('newRole').value.trim();if(r&&!roles.includes(r)){roles.push(r);save('am_roles',roles);showAdmin('roles');}}
+function changeRole(id){
+if(!isOwner()){alert('فقط مالک می‌تواند نقش کاربران را تغییر دهد.');return;}
+let u=users.find(x=>x.id===id);if(!u)return;
+let r=prompt('نقش جدید را وارد کن:\n'+roles.join('، '),u.role);
+if(r&&roles.includes(r)&&u.role!=='مالک'){u.role=r;save('am_users',users);showAdmin('users');}
+}
+function newTicket(){
+if(!user()){alert('برای ارسال تیکت ابتدا ثبت‌نام یا وارد شو.');openAuth('signup');return;}
+$('ticketDialog').showModal();
+}
+$('ticketForm').onsubmit=e=>{
+e.preventDefault();tickets.push({id:Date.now(),email:user().email,subject:$('ticketSubject').value,text:$('ticketText').value,status:'در انتظار پاسخ',reply:''});save('am_tickets',tickets);$('ticketDialog').close();$('ticketForm').reset();showMyTickets();alert('تیکت ارسال شد.');
+};
+function showMyTickets(){
+if(!user())return;
+let mine=tickets.filter(t=>t.email===user().email);
+$('myTickets').innerHTML=mine.map(t=>`<div class="item"><div><b>${safe(t.subject)}</b><p class="muted">${safe(t.status)}</p>${t.reply?'<p>پاسخ: '+safe(t.reply)+'</p>':''}</div></div>`).join('')||'<p class="muted">هنوز تیکتی نداری.</p>';
+}
+function replyTicket(id){
+if(!isManager())return;
+let t=tickets.find(x=>x.id===id);if(!t)return;
+let r=$('reply'+id).value.trim();if(!r)return;
+t.reply=r;t.status='پاسخ داده شد';save('am_tickets',tickets);showAdmin('tickets');
+}
+refresh();
+</script>
+</body>
+</html>
