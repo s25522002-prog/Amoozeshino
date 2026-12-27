@@ -1,307 +1,774 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>آموزشینو | دنیای یادگیری</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap');
-:root{--bg:#f7f7fc;--card:#fff;--ink:#25233b;--muted:#85839a;--purple:#7455e8;--pink:#e66bb2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma;scroll-behavior:smooth}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0}
-header{height:75px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;box-shadow:0 3px 20px #3020600b;position:sticky;top:0;z-index:10}
-.logo{font-size:25px;font-weight:800;color:var(--purple)}
-nav{display:flex;gap:22px}
-nav a{text-decoration:none;color:#55536b;font-size:14px}
-.actions{display:flex;gap:8px}
-.btn{padding:11px 17px;border-radius:12px;background:#eeeafa;color:var(--purple)}
-.mainbtn{background:linear-gradient(120deg,var(--purple),#a46be9);color:white;box-shadow:0 7px 20px #7455e833}
-.hero{margin:28px 5%;padding:65px 7%;border-radius:28px;background:linear-gradient(120deg,#34246d,#7956d9 65%,#bd83d9);color:white;display:flex;align-items:center;justify-content:space-between;overflow:hidden;min-height:310px}
-.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.5;margin:8px 0}
-.hero p{color:#e8defe;line-height:2}
-.hero-art{font-size:130px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 20px 25px #21104477)}
-@keyframes float{50%{transform:translateY(-17px) rotate(5deg)}}
-@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-section{padding:28px 6%;animation:appear .6s ease}
-.heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
-.heading h2{margin:0;font-size:24px}
-.heading p{color:var(--muted);margin:5px 0}
-.search{width:min(360px,100%);padding:13px 17px;border:1px solid #e8e4f2;border-radius:13px;background:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
-.card{background:white;border:1px solid #efedf5;border-radius:18px;padding:18px;transition:.25s;box-shadow:0 5px 18px #2e205008}
-.card:hover{transform:translateY(-5px);box-shadow:0 13px 30px #4a32801a}
-.subject-icon{height:95px;border-radius:14px;background:linear-gradient(135deg,#eee8ff,#fce9f4);display:grid;place-items:center;font-size:43px}
-.card h3{margin:12px 0 4px}
-.muted{color:var(--muted);font-size:13px}
-.pill{display:inline-block;background:#f0ebff;color:#7455e8;padding:5px 10px;border-radius:30px;font-size:12px}
-.card button{margin-top:12px}
-.panel{background:white;border:1px solid #eeeaf5;border-radius:20px;padding:22px;margin:15px 0}
-.panel h2{margin-top:0}
-input,select,textarea{width:100%;padding:12px;border:1px solid #e4e0ed;border-radius:11px;background:#fff;outline:none;margin:5px 0 12px}
-input:focus,textarea:focus,select:focus{border-color:var(--purple)}
-label{font-size:13px;color:#656177}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hidden{display:none!important}
-.item{padding:14px;border-bottom:1px solid #eeeaf5;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.item:last-child{border:0}
-.danger{background:#ffeded;color:#c34242}
-footer{background:#211b3d;color:white;padding:35px 7%;margin-top:40px}
-footer p{color:#c9c2dc}
-dialog{border:0;border-radius:20px;padding:25px;width:min(440px,93%);box-shadow:0 20px 80px #17102c66}
-dialog::backdrop{background:#17102c99;backdrop-filter:blur(4px)}
-dialog h2{margin-top:0}
-.close{float:left;background:#f1eff7;border-radius:9px;padding:5px 12px}
-.notice{background:#f2efff;padding:15px;border-radius:12px;color:#5e4b9e;line-height:2}
-footer a{color:#d8c8ff}
-@media(max-width:700px){nav{display:none}.hero{padding:35px 7%;min-height:240px}.hero-art{font-size:75px}.formgrid{grid-template-columns:1fr}.heading{align-items:stretch;flex-direction:column}.actions .btn{padding:9px;font-size:12px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آموزشینو | پلتفرم هوشمند آموزش، ویدیو و نمونه سوال</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Vazirmatn -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    * { font-family: 'Vazirmatn', sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    /* گرادیانت متحرک بخش Hero */
+    .animated-hero {
+      background: linear-gradient(-45deg, #0f172a, #1e1b4b, #0e7490, #312e81);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* اشکال شناور در پس‌زمینه */
+    .floating-blob {
+      animation: floatBlob 8s ease-in-out infinite;
+    }
+    .floating-blob-delay {
+      animation: floatBlob 10s ease-in-out infinite reverse;
+    }
+    @keyframes floatBlob {
+      0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+      50% { transform: translateY(-25px) translateX(15px) scale(1.06); }
+    }
+
+    /* انیمیشن ورود نرم کارت‌ها */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* افکت هاور کارت‌های محتوا */
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.15);
+    }
+
+    /* پالس نرم برای دکمه گفتینو */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      50% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+    }
+    .pulse-btn {
+      animation: softPulse 2.4s infinite;
+    }
+
+    /* انیمیشن مودال */
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-pop {
+      animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* اسکرول بار سفارشی */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+  </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-<header>
-<div class="logo">✦ آموزشینو</div>
-<nav>
-<a href="#home">خانه</a>
-<a href="#grades">پایه‌ها</a>
-<a href="#content">آموزش‌ها</a>
-<a href="#support">پشتیبانی</a>
-</nav>
-<div class="actions">
-<button class="btn" id="loginBtn">ورود</button>
-<button class="btn mainbtn" id="signupBtn">ثبت‌نام</button>
-<button class="btn hidden" id="accountBtn">حساب من</button>
-</div>
-</header>
+  <!-- هدر / منوی بالا -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('home')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-black bg-gradient-to-l from-indigo-700 to-cyan-600 bg-clip-text text-transparent">آموزشینو</h1>
+          <p class="text-[11px] text-slate-500 -mt-1">آکادمی ویدیو و نمونه سوال</p>
+        </div>
+      </div>
 
-<main id="home">
-<div class="hero">
-<div>
-<span class="pill">یادگیری آسان‌تر از همیشه</span>
-<h1>با آموزشینو،<br>یادگیری را شروع کن!</h1>
-<p>نمونه‌سؤال، فیلم آموزشی، پاسخ تشریحی و جزوه‌های درسی در یک جا.</p>
-<button class="btn mainbtn" onclick="document.querySelector('#grades').scrollIntoView({behavior:'smooth'})">شروع یادگیری ←</button>
-</div>
-<div class="hero-art">📚</div>
-</div>
+      <nav class="hidden md:flex items-center gap-2 text-sm font-medium">
+        <button onclick="switchView('home')" id="nav-home" class="px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 transition">صفحه اصلی</button>
+        <button onclick="switchView('tickets')" id="nav-tickets" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 transition">پنل کاربری و تیکت‌ها</button>
+        <button onclick="switchView('owner')" id="nav-owner" class="hidden px-4 py-2 rounded-xl text-amber-700 bg-amber-50 hover:bg-amber-100 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-crown"></i> پنل مدیریت مالک
+        </button>
+      </nav>
 
-<section id="grades">
-<div class="heading"><div><h2>پایه تحصیلی</h2><p>پایه موردنظرت را انتخاب کن</p></div></div>
-<div class="grid" id="gradeGrid">
-<div class="card" onclick="chooseGrade('هفتم')"><div class="subject-icon">🎒</div><h3>پایه هفتم</h3><p class="muted">آموزش و نمونه‌سؤال</p></div>
-<div class="card" onclick="chooseGrade('هشتم')"><div class="subject-icon">📘</div><h3>پایه هشتم</h3><p class="muted">آموزش و نمونه‌سؤال</p></div>
-<div class="card" onclick="chooseGrade('نهم')"><div class="subject-icon">🎓</div><h3>پایه نهم</h3><p class="muted">آموزش و نمونه‌سؤال</p></div>
-<div class="card" onclick="chooseGrade('دهم')"><div class="subject-icon">📚</div><h3>پایه دهم</h3><p class="muted">آموزش و نمونه‌سؤال</p></div>
-</div>
-</section>
+      <div class="flex items-center gap-2.5" id="auth-buttons">
+        <button onclick="openAuthModal('login')" class="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-indigo-700 transition">ورود</button>
+        <button onclick="openAuthModal('register')" class="px-4 py-2 text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition transform hover:-translate-y-0.5">ثبت‌نام</button>
+      </div>
 
-<section id="content">
-<div class="heading">
-<div><h2>کتابخانه آموزشینو</h2><p id="selectedGrade">همه آموزش‌ها</p></div>
-<input class="search" id="search" placeholder="جست‌وجوی درس، عنوان یا پایه...">
-</div>
-<div class="grid" id="contentGrid"></div>
-</section>
+      <div class="hidden items-center gap-3" id="user-badge">
+        <div class="text-left hidden sm:block">
+          <p class="text-xs font-bold text-slate-800" id="header-user-name"></p>
+          <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700" id="header-user-role"></span>
+        </div>
+        <button onclick="logout()" title="خروج" class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 flex items-center justify-center transition">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<section id="account" class="hidden">
-<div class="panel">
-<h2>👤 پنل کاربری من</h2>
-<div id="profileInfo"></div>
-<h3>🎫 تیکت‌های پشتیبانی من</h3>
-<button class="btn mainbtn" onclick="newTicket()">ارسال تیکت جدید</button>
-<div id="myTickets"></div>
-</div>
-</section>
+  <!-- محتوای اصلی -->
+  <main class="flex-1">
 
-<section id="admin" class="hidden">
-<div class="panel">
-<h2>👑 پنل مدیریت آموزشینو</h2>
-<p class="muted" id="adminWelcome"></p>
-<div class="grid">
-<button class="btn mainbtn" onclick="showAdmin('addContent')">➕ افزودن آموزش و نمونه‌سؤال</button>
-<button class="btn mainbtn" onclick="showAdmin('users')">👥 مدیریت کاربران</button>
-<button class="btn mainbtn" onclick="showAdmin('tickets')">🎫 مدیریت تیکت‌ها</button>
-<button class="btn mainbtn" onclick="showAdmin('roles')">🏷️ مدیریت رنک‌ها</button>
-<button class="btn mainbtn" onclick="showAdmin('support')">💬 تنظیم پشتیبانی گفتینو</button>
-</div>
-<div id="adminArea" class="panel" style="margin-top:20px">
-انتخاب کن می‌خواهی کدام قسمت را مدیریت کنی.
-</div>
-</div>
-</section>
+    <!-- ==================== صفحه اصلی ==================== -->
+    <section id="view-home" class="block">
+      <!-- بخش Hero انیمیشنی -->
+      <div class="animated-hero relative overflow-hidden text-white py-16 sm:py-24 px-4">
+        <div class="floating-blob absolute -top-16 -right-16 w-72 h-72 rounded-full bg-cyan-400/20 blur-3xl pointer-events-none"></div>
+        <div class="floating-blob-delay absolute -bottom-20 -left-16 w-80 h-80 rounded-full bg-indigo-400/25 blur-3xl pointer-events-none"></div>
 
-<section id="support">
-<div class="panel">
-<h2>💬 پشتیبانی آموزشینو</h2>
-<p>اگر سؤالی داری، برای ما تیکت ارسال کن.</p>
-<button class="btn mainbtn" onclick="newTicket()">ارسال تیکت پشتیبانی</button>
-<h3>گفتگوی آنلاین با گفتینو</h3>
-<p class="muted">برای فعال‌کردن گفتینو، کد نصب اختصاصی را از پنل گفتینو دریافت کن.</p>
-<div class="notice">راهنما: وارد حساب گفتینو شو، سایت خودت را ثبت کن، کد نصب ویجت را دریافت کن و آن را قبل از بسته‌شدن تگ <b>body</b> در فایل index.html قرار بده. فقط کد رسمی حساب خودت را استفاده کن.</div>
-<a href="https://www.goftino.com/" target="_blank" rel="noopener">ورود به سایت گفتینو ↗</a>
-</div>
-</section>
-</main>
+        <div class="max-w-5xl mx-auto text-center relative z-10 animate-fade-up">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/20 text-xs sm:text-sm font-medium mb-6">
+            <i class="fa-solid fa-sparkles text-amber-300"></i>
+            اولین نفری که ثبت‌نام کند به‌طور خودکار <strong>مالک (Owner)</strong> سایت می‌شود
+          </span>
+          <h2 class="text-3xl sm:text-5xl font-black leading-tight mb-5">
+            یادگیری هوشمند با <span class="text-cyan-300">آموزشینو</span>
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+            مجموعه کامل ویدیوهای حل درس، نمونه سوالات امتحانی و لینک‌های آموزشی در یک فضای مدرن، سریع و تعاملی.
+          </p>
 
-<footer>
-<h2>✦ آموزشینو</h2>
-<p>همراه تو در مسیر یادگیری و پیشرفت.</p>
-<p>تمام حقوق این وب‌سایت محفوظ است.</p>
-</footer>
+          <!-- باکس جستجو -->
+          <div class="max-w-xl mx-auto flex items-center bg-white rounded-2xl p-1.5 shadow-2xl">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 mr-3"></i>
+            <input type="text" id="search-input" oninput="renderContent()" placeholder="جستجو در نام درس، ویدیو یا نمونه سوال..." class="flex-1 bg-transparent px-3 py-2.5 text-slate-800 text-sm focus:outline-none">
+            <button onclick="renderContent()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">جستجو</button>
+          </div>
+        </div>
+      </div>
 
-<dialog id="authDialog">
-<button class="close" onclick="authDialog.close()">×</button>
-<h2 id="authTitle">ثبت‌نام در آموزشینو</h2>
-<form id="authForm">
-<div id="signupFields">
-<label>نام</label><input id="firstName" required placeholder="نام">
-<label>نام خانوادگی</label><input id="lastName" required placeholder="نام خانوادگی">
-<label>شماره موبایل</label><input id="phone" type="tel" required placeholder="09xxxxxxxxx">
-</div>
-<label>ایمیل</label><input id="email" type="email" required placeholder="example@email.com">
-<label>رمز عبور</label><input id="password" type="password" required minlength="6" placeholder="حداقل ۶ کاراکتر">
-<button class="btn mainbtn" style="width:100%" id="authSubmit">ثبت‌نام</button>
-<p id="authMessage" class="muted"></p>
-</form>
-</dialog>
+      <!-- آمار و فیلترها -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+          <div class="bg-white rounded-2xl p-5 shadow-lg border border-slate-100 flex items-center gap-4 card-hover">
+            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-circle-play"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500">ویدیوهای آموزشی</p>
+              <p class="text-2xl font-black text-slate-800" id="stat-videos">0</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-lg border border-slate-100 flex items-center gap-4 card-hover">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500">نمونه سوالات</p>
+              <p class="text-2xl font-black text-slate-800" id="stat-questions">0</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-lg border border-slate-100 flex items-center gap-4 card-hover">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-link"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500">لینک‌ها و جزوه‌ها</p>
+              <p class="text-2xl font-black text-slate-800" id="stat-links">0</p>
+            </div>
+          </div>
+        </div>
 
-<dialog id="ticketDialog">
-<button class="close" onclick="ticketDialog.close()">×</button>
-<h2>ارسال تیکت پشتیبانی</h2>
-<form id="ticketForm">
-<label>موضوع</label><input id="ticketSubject" required>
-<label>متن پیام</label><textarea id="ticketText" rows="5" required></textarea>
-<button class="btn mainbtn">ارسال تیکت</button>
-</form>
-</dialog>
+        <!-- دکمه‌های فیلتر -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition">همه موارد</button>
+            <button onclick="setFilter('video')" data-filter="video" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">ویدیوهای حل درس</button>
+            <button onclick="setFilter('question')" data-filter="question" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">نمونه سوالات</button>
+            <button onclick="setFilter('link')" data-filter="link" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">لینک‌ها و منابع</button>
+          </div>
+        </div>
 
-<script>
-const $=id=>document.getElementById(id);
-const get=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};
-const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
-let users=get('am_users',[]),contents=get('am_contents',[]),tickets=get('am_tickets',[]),roles=get('am_roles',['مالک','مدیر','نویسنده','کاربر']);
-let current=get('am_current',null),authMode='signup',gradeFilter='';
+        <!-- گرید نمایش محتوا -->
+        <div id="content-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-16"></div>
+      </div>
+    </section>
 
-function user(){return users.find(u=>u.email===current)}
-function isOwner(){return !!user()&&user().role==='مالک'}
-function isManager(){return !!user()&&['مالک','مدیر'].includes(user().role)}
-function refresh(){
-users=get('am_users',[]);contents=get('am_contents',[]);tickets=get('am_tickets',[]);
-let u=user();
-$('loginBtn').classList.toggle('hidden',!!u);
-$('signupBtn').classList.toggle('hidden',!!u);
-$('accountBtn').classList.toggle('hidden',!u);
-$('account').classList.toggle('hidden',!u);
-$('admin').classList.toggle('hidden',!isManager());
-if(u){
-$('accountBtn').textContent='سلام '+u.first;
-$('profileInfo').textContent=u.first+' '+u.last+' | '+u.email+' | '+u.role;
-$('adminWelcome').textContent='خوش آمدید '+u.first+'؛ نقش شما: '+u.role;
-showMyTickets();
-}
-renderContent();
-}
-function openAuth(mode){
-authMode=mode;
-$('authTitle').textContent=mode==='signup'?'ثبت‌نام در آموزشینو':'ورود به آموزشینو';
-$('authSubmit').textContent=mode==='signup'?'ساخت حساب':'ورود';
-$('signupFields').classList.toggle('hidden',mode==='login');
-$('firstName').required=mode==='signup';$('lastName').required=mode==='signup';$('phone').required=mode==='signup';
-$('authMessage').textContent='';
-$('authDialog').showModal();
-}
-$('signupBtn').onclick=()=>openAuth('signup');
-$('loginBtn').onclick=()=>openAuth('login');
-$('accountBtn').onclick=()=>{$('account').scrollIntoView({behavior:'smooth'});};
-$('authForm').onsubmit=e=>{
-e.preventDefault();
-const email=$('email').value.trim().toLowerCase(),password=$('password').value;
-if(authMode==='signup'){
-if(users.some(u=>u.email===email)){ $('authMessage').textContent='این ایمیل قبلاً ثبت شده است.';return;}
-let owner=users.length===0;
-let u={id:Date.now(),first:$('firstName').value,last:$('lastName').value,phone:$('phone').value,email,password,role:owner?'مالک':'کاربر'};
-users.push(u);save('am_users',users);current=email;save('am_current',current);
-alert(owner?'تبریک! در این نسخه نمایشی اولین حساب، مالک شده است.':'ثبت‌نام با موفقیت انجام شد.');
-}else{
-let u=users.find(x=>x.email===email&&x.password===password);
-if(!u){$('authMessage').textContent='ایمیل یا رمز عبور اشتباه است.';return;}
-current=email;save('am_current',current);
-}
-$('authDialog').close();refresh();
-};
-function logout(){current=null;save('am_current',null);refresh();}
-function chooseGrade(g){gradeFilter=g;$('selectedGrade').textContent='نمایش مطالب پایه '+g;renderContent();$('content').scrollIntoView({behavior:'smooth'});}
-function renderContent(){
-let q=$('search').value.toLowerCase();
-let list=contents.filter(c=>(!gradeFilter||c.grade===gradeFilter)&&(`${c.title} ${c.subject} ${c.grade} ${c.type}`).toLowerCase().includes(q));
-$('contentGrid').innerHTML=list.length?list.map(c=>`<article class="card"><div class="subject-icon">${c.type==='ویدیو'?'🎬':c.type==='نمونه‌سؤال'?'📝':'📖'}</div><span class="pill">${safe(c.grade)} · ${safe(c.type)}</span><h3>${safe(c.title)}</h3><p class="muted">${safe(c.subject)}</p><button class="btn mainbtn" onclick="openContent(${c.id})">مشاهده مطلب</button></article>`).join(''):'<div class="panel">هنوز محتوایی اضافه نشده است. به‌زودی مطالب جدید منتشر می‌شود.</div>';
-}
-$('search').oninput=renderContent;
-function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function openContent(id){
-let c=contents.find(x=>x.id===id);if(!c)return;
-let win=window.open('','_blank');
-if(!win){alert('نمایش مطلب مسدود شد؛ اجازه بازشدن پنجره را بده.');return;}
-win.document.write(`<html lang="fa" dir="rtl"><meta charset="utf-8"><title>${safe(c.title)}</title><body style="font-family:Tahoma;padding:30px;background:#f7f7fc"><h2>${safe(c.title)}</h2><p>${safe(c.grade)} - ${safe(c.subject)}</p><p>${safe(c.description||'')}</p><p><a href="${safe(c.url)}" target="_blank">بازکردن لینک آموزش / دانلود</a></p></body></html>`);
-}
-function showAdmin(which){
-if(!isManager())return;
-let area=$('adminArea');
-if(which==='addContent'){
-area.innerHTML=`<h3>افزودن محتوا</h3><form id="contentForm">
-<label>عنوان</label><input id="cTitle" required>
-<div class="formgrid"><div><label>پایه</label><select id="cGrade"><option>هفتم</option><option>هشتم</option><option>نهم</option><option>دهم</option><option>یازدهم</option><option>دوازدهم</option></select></div>
-<div><label>نوع محتوا</label><select id="cType"><option>ویدیو</option><option>نمونه‌سؤال</option><option>گام‌به‌گام</option><option>جزوه</option><option>آزمون</option></select></div></div>
-<label>نام درس</label><input id="cSubject" required>
-<label>لینک ویدیو، فایل یا مطلب</label><input id="cUrl" type="url" required placeholder="https://...">
-<label>توضیحات</label><textarea id="cDescription"></textarea>
-<button class="btn mainbtn">انتشار محتوا</button></form>
-<h3>مطالب منتشرشده</h3><div id="adminContentList"></div>`;
-$('contentForm').onsubmit=e=>{e.preventDefault();contents.push({id:Date.now(),title:$('cTitle').value,grade:$('cGrade').value,type:$('cType').value,subject:$('cSubject').value,url:$('cUrl').value,description:$('cDescription').value});save('am_contents',contents);renderContent();showAdmin('addContent');};
-$('adminContentList').innerHTML=contents.map(c=>`<div class="item">${safe(c.title)} <button class="btn danger" onclick="deleteContent(${c.id})">حذف</button></div>`).join('');
-}
-if(which==='users'){
-area.innerHTML='<h3>کاربران</h3>'+users.map(u=>`<div class="item"><span>${safe(u.first)} ${safe(u.last)} — ${safe(u.email)} <span class="pill">${safe(u.role)}</span></span><button class="btn" onclick="changeRole(${u.id})">تغییر نقش</button></div>`).join('');
-}
-if(which==='roles'){
-area.innerHTML=`<h3>مدیریت نقش‌ها</h3><p class="muted">نقش‌های موجود: ${roles.map(safe).join('، ')}</p><input id="newRole" placeholder="نام نقش جدید"><button class="btn mainbtn" onclick="addRole()">افزودن نقش</button>`;
-}
-if(which==='tickets'){
-area.innerHTML='<h3>تیکت‌های کاربران</h3>'+tickets.map(t=>`<div class="panel"><b>${safe(t.subject)}</b><p>${safe(t.text)}</p><small>${safe(t.email)} · ${safe(t.status)}</small><textarea id="reply${t.id}" placeholder="پاسخ مدیر"></textarea><button class="btn mainbtn" onclick="replyTicket(${t.id})">ارسال پاسخ</button></div>`).join('')||'تیکتی وجود ندارد.';
-}
-if(which==='support'){
-area.innerHTML=`<h3>راهنمای اتصال گفتینو</h3><p>۱. وارد پنل گفتینو شو و سایتت را ثبت کن.</p><p>۲. کد نصب اختصاصی ویجت را دریافت کن.</p><p>۳. کد را قبل از تگ پایانی body در index.html قرار بده.</p><p>۴. تغییرات را در GitHub ذخیره کن و سایت را تازه‌سازی کن.</p><a href="https://www.goftino.com/" target="_blank">ورود به گفتینو ↗</a><div class="notice">کد نصب گفتینو باید از حساب خودت دریافت شود؛ لینک معمولی سایت جایگزین کد نصب نیست.</div>`;
-}
-}
-function deleteContent(id){contents=contents.filter(c=>c.id!==id);save('am_contents',contents);renderContent();showAdmin('addContent');}
-function addRole(){let r=$('newRole').value.trim();if(r&&!roles.includes(r)){roles.push(r);save('am_roles',roles);showAdmin('roles');}}
-function changeRole(id){
-if(!isOwner()){alert('فقط مالک می‌تواند نقش کاربران را تغییر دهد.');return;}
-let u=users.find(x=>x.id===id);if(!u)return;
-let r=prompt('نقش جدید را وارد کن:\n'+roles.join('، '),u.role);
-if(r&&roles.includes(r)&&u.role!=='مالک'){u.role=r;save('am_users',users);showAdmin('users');}
-}
-function newTicket(){
-if(!user()){alert('برای ارسال تیکت ابتدا ثبت‌نام یا وارد شو.');openAuth('signup');return;}
-$('ticketDialog').showModal();
-}
-$('ticketForm').onsubmit=e=>{
-e.preventDefault();tickets.push({id:Date.now(),email:user().email,subject:$('ticketSubject').value,text:$('ticketText').value,status:'در انتظار پاسخ',reply:''});save('am_tickets',tickets);$('ticketDialog').close();$('ticketForm').reset();showMyTickets();alert('تیکت ارسال شد.');
-};
-function showMyTickets(){
-if(!user())return;
-let mine=tickets.filter(t=>t.email===user().email);
-$('myTickets').innerHTML=mine.map(t=>`<div class="item"><div><b>${safe(t.subject)}</b><p class="muted">${safe(t.status)}</p>${t.reply?'<p>پاسخ: '+safe(t.reply)+'</p>':''}</div></div>`).join('')||'<p class="muted">هنوز تیکتی نداری.</p>';
-}
-function replyTicket(id){
-if(!isManager())return;
-let t=tickets.find(x=>x.id===id);if(!t)return;
-let r=$('reply'+id).value.trim();if(!r)return;
-t.reply=r;t.status='پاسخ داده شد';save('am_tickets',tickets);showAdmin('tickets');
-}
-refresh();
-</script>
+    <!-- ==================== پنل کاربری و تیکت‌ها ==================== -->
+    <section id="view-tickets" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-10 animate-fade-up">
+      <div id="tickets-locked" class="bg-white rounded-3xl p-10 text-center border border-slate-200 shadow-sm">
+        <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 mx-auto flex items-center justify-center text-2xl mb-4">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-2">برای مشاهده پنل کاربری و تیکت‌ها وارد شوید</h3>
+        <p class="text-sm text-slate-500 mb-6">پس از ورود یا ثبت‌نام می‌توانید تیکت پشتیبانی ارسال کرده و پاسخ‌ها را ببینید.</p>
+        <button onclick="openAuthModal('register')" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">ثبت‌نام / ورود</button>
+      </div>
+
+      <div id="tickets-content" class="hidden space-y-6">
+        <!-- کارت اطلاعات کاربر -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white flex items-center justify-center text-2xl font-bold">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-800" id="profile-name"></h3>
+              <p class="text-xs text-slate-500" id="profile-contact"></p>
+              <div class="flex flex-wrap gap-1.5 mt-2" id="profile-badges"></div>
+            </div>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold" id="profile-role-badge"></span>
+        </div>
+
+        <!-- فرم ارسال تیکت جدید -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h4 class="text-base font-bold mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-headset text-indigo-600"></i>
+            ارسال تیکت پشتیبانی جدید
+          </h4>
+          <form onsubmit="submitTicket(event)" class="space-y-4">
+            <input type="text" id="ticket-subject" required placeholder="موضوع تیکت (مثلاً: درخواست نمونه سوال فصل ۳)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <textarea id="ticket-message" rows="3" required placeholder="پیام خود را به صورت کامل بنویسید..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">ارسال تیکت</button>
+          </form>
+        </div>
+
+        <!-- لیست تیکت‌ها -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h4 class="text-base font-bold mb-4">تیکت‌های من</h4>
+          <div id="user-tickets-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== پنل مدیریت مالک ==================== -->
+    <section id="view-owner" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-10 animate-fade-up">
+      <div class="bg-gradient-to-l from-amber-500 to-orange-500 text-white rounded-3xl p-6 sm:p-8 mb-8 shadow-lg flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs bg-white/20 px-3 py-1 rounded-full mb-2">
+            <i class="fa-solid fa-crown"></i> دسترسی کامل مالک (Owner)
+          </span>
+          <h2 class="text-2xl font-black">پنل مدیریت آموزشینو</h2>
+          <p class="text-sm text-amber-50 mt-1">مدیریت ویدیوها، نمونه سوالات، لینک‌ها، کاربران، تیکت‌ها و گفتینو</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openAddModal('video')" class="px-4 py-2 rounded-xl bg-white text-slate-800 hover:bg-slate-100 text-xs font-bold shadow transition">
+            <i class="fa-solid fa-plus text-rose-500 ml-1"></i> افزودن ویدیو
+          </button>
+          <button onclick="openAddModal('question')" class="px-4 py-2 rounded-xl bg-white text-slate-800 hover:bg-slate-100 text-xs font-bold shadow transition">
+            <i class="fa-solid fa-plus text-emerald-500 ml-1"></i> افزودن نمونه سوال
+          </button>
+          <button onclick="openAddModal('link')" class="px-4 py-2 rounded-xl bg-white text-slate-800 hover:bg-slate-100 text-xs font-bold shadow transition">
+            <i class="fa-solid fa-plus text-indigo-500 ml-1"></i> افزودن لینک
+          </button>
+        </div>
+      </div>
+
+      <!-- تب‌های پنل مالک -->
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button onclick="switchOwnerTab('users')" data-otab="users" class="otab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white transition">مدیریت کاربران و قابلیت‌ها</button>
+        <button onclick="switchOwnerTab('tickets')" data-otab="tickets" class="otab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600 transition">پاسخ به تیکت‌ها</button>
+        <button onclick="switchOwnerTab('goftino')" data-otab="goftino" class="otab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600 transition">تنظیمات و راهنمای گفتینو</button>
+      </div>
+
+      <!-- تب ۱: مدیریت کاربران -->
+      <div id="otab-users" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h4 class="text-base font-bold mb-4">لیست کاربران ثبت‌نام‌شده</h4>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right">
+            <thead class="text-xs text-slate-500 bg-slate-50 border-b border-slate-200">
+              <tr>
+                <th class="p-3">نام و نام خانوادگی</th>
+                <th class="p-3">ایمیل / شماره</th>
+                <th class="p-3">نقش</th>
+                <th class="p-3">قابلیت‌ها / برچسب‌ها</th>
+                <th class="p-3">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="owner-users-table" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- تب ۲: تیکت‌های کاربران -->
+      <div id="otab-tickets" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <h4 class="text-base font-bold mb-4">همه تیکت‌های پشتیبانی</h4>
+        <div id="owner-tickets-list" class="space-y-4"></div>
+      </div>
+
+      <!-- تب ۳: تنظیمات گفتینو -->
+      <div id="otab-goftino" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
+          <h4 class="text-base font-bold text-emerald-800 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-comments"></i>
+            راهنمای قدم‌به‌قدم اضافه کردن پشتیبانی آنلاین گفتینو (Goftino)
+          </h4>
+          <ol class="list-decimal list-inside text-sm text-emerald-900 space-y-2 leading-relaxed">
+            <li>وارد سایت رسمی گفتینو به نشانی <a href="https://www.goftino.com" target="_blank" class="underline font-bold">goftino.com</a> شوید و ثبت‌نام کنید.</li>
+            <li>در پیشخوان گفتینو به بخش <strong>تنظیمات ← کد ابزارک (Widget)</strong> بروید.</li>
+            <li><strong>شناسه ابزارک (Widget ID)</strong> خود را کپی کرده و در کادر زیر وارد و ذخیره کنید.</li>
+            <li>پس از ذخیره، ابزارک گفتینو به‌صورت خودکار در گوشه سایت <strong>آموزشینو</strong> فعال می‌شود.</li>
+          </ol>
+        </div>
+
+        <form onsubmit="saveGoftino(event)" class="space-y-4 max-w-xl">
+          <div>
+            <label class="block text-sm font-semibold mb-1.5">شناسه ابزارک گفتینو (Goftino Widget ID)</label>
+            <input type="text" id="goftino-id-input" placeholder="مثال: 65a1b2c3d4e5f6" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+            ذخیره و فعال‌سازی گفتینو
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- دکمه شناور پشتیبانی (در صورت نبود گفتینو) -->
+  <button onclick="switchView('tickets')" class="pulse-btn fixed bottom-6 left-6 z-30 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl flex items-center justify-center text-2xl transition transform hover:scale-105" title="پشتیبانی آنلاین / تیکت">
+    <i class="fa-solid fa-headset"></i>
+  </button>
+
+  <!-- فوتر -->
+  <footer class="bg-slate-900 text-slate-400 text-center py-6 text-xs">
+    <p>© ۱۴۰۵ تمامی حقوق برای وب‌سایت آموزشی <strong class="text-white">آموزشینو</strong> محفوظ است.</p>
+  </footer>
+
+  <!-- ==================== مودال ورود / ثبت‌نام ==================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-pop bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 left-4 text-slate-400 hover:text-slate-700">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <div class="flex gap-2 mb-6 bg-slate-100 p-1 rounded-xl">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-sm font-bold bg-white shadow text-slate-800 transition">ورود</button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-sm font-bold text-slate-500 transition">ثبت‌نام</button>
+      </div>
+
+      <!-- فرم ورود -->
+      <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+        <input type="email" id="login-email" required placeholder="ایمیل" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <input type="password" id="login-password" required placeholder="رمز عبور" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">ورود به حساب</button>
+      </form>
+
+      <!-- فرم ثبت‌نام -->
+      <form id="form-register" onsubmit="handleRegister(event)" class="hidden space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <input type="text" id="reg-fname" required placeholder="نام" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <input type="text" id="reg-lname" required placeholder="نام خانوادگی" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <input type="email" id="reg-email" required placeholder="ایمیل" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <input type="tel" id="reg-phone" required placeholder="شماره موبایل (مثلاً 09123456789)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <input type="password" id="reg-password" required placeholder="رمز عبور" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">ایجاد حساب کاربری</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== مودال افزودن محتوا (مالک) ==================== -->
+  <div id="add-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-pop bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl relative">
+      <button onclick="document.getElementById('add-modal').classList.add('hidden')" class="absolute top-4 left-4 text-slate-400 hover:text-slate-700">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <h3 class="text-lg font-bold mb-4" id="add-modal-title">افزودن محتوای جدید</h3>
+      <form onsubmit="handleAddContent(event)" class="space-y-3">
+        <input type="hidden" id="add-type">
+        <input type="text" id="add-title" required placeholder="عنوان درس یا نمونه سوال" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <input type="text" id="add-category" required placeholder="دسته‌بندی (مثلاً ریاضی نهم)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <input type="url" id="add-url" required placeholder="لینک ویدیو / فایل PDF / صفحه" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <textarea id="add-desc" rows="2" placeholder="توضیح کوتاه..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">ذخیره و انتشار</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- اسکریپت منطق برنامه (با ذخیره‌سازی محلی LocalStorage) -->
+  <script>
+    const DB_KEYS = {
+      USERS: 'amoozeshino_users',
+      SESSION: 'amoozeshino_session',
+      ITEMS: 'amoozeshino_items',
+      TICKETS: 'amoozeshino_tickets',
+      GOFTINO: 'amoozeshino_goftino'
+    };
+
+    let currentFilter = 'all';
+
+    // مقداردهی اولیه داده‌های نمونه
+    function initData() {
+      if (!localStorage.getItem(DB_KEYS.ITEMS)) {
+        const sampleItems = [
+          { id: 1, type: 'video', title: 'حل کامل فصل اول ریاضی', category: 'ریاضی', url: 'https://www.aparat.com', desc: 'آموزش گام‌به‌گام مفاهیم و حل تمرین‌های مهم.' },
+          { id: 2, type: 'question', title: 'نمونه سوال نوبت اول علوم', category: 'علوم تجربی', url: 'https://example.com', desc: 'شامل پاسخنامه تشریحی استاندارد.' },
+          { id: 3, type: 'link', title: 'جزوه خلاصه نکات طلایی ادبیات', category: 'ادبیات', url: 'https://example.com', desc: 'لینک مستقیم دریافت جزوه جمع‌بندی.' }
+        ];
+        localStorage.setItem(DB_KEYS.ITEMS, JSON.stringify(sampleItems));
+      }
+      if (!localStorage.getItem(DB_KEYS.USERS)) localStorage.setItem(DB_KEYS.USERS, JSON.stringify([]));
+      if (!localStorage.getItem(DB_KEYS.TICKETS)) localStorage.setItem(DB_KEYS.TICKETS, JSON.stringify([]));
+
+      // بارگذاری گفتینو در صورت ذخیره قبلی
+      const goftinoId = localStorage.getItem(DB_KEYS.GOFTINO);
+      if (goftinoId) injectGoftino(goftinoId);
+
+      updateAuthUI();
+      renderContent();
+    }
+
+    const getUsers = () => JSON.parse(localStorage.getItem(DB_KEYS.USERS) || '[]');
+    const getItems = () => JSON.parse(localStorage.getItem(DB_KEYS.ITEMS) || '[]');
+    const getTickets = () => JSON.parse(localStorage.getItem(DB_KEYS.TICKETS) || '[]');
+    const getCurrentUser = () => JSON.parse(localStorage.getItem(DB_KEYS.SESSION) || 'null');
+
+    // جابه‌جایی بین صفحات
+    function switchView(view) {
+      ['home', 'tickets', 'owner'].forEach(v => {
+        document.getElementById('view-' + v).classList.add('hidden');
+        const navBtn = document.getElementById('nav-' + v);
+        if (navBtn && v !== 'owner') {
+          navBtn.classList.remove('bg-indigo-50', 'text-indigo-700');
+          navBtn.classList.add('text-slate-600');
+        }
+      });
+      document.getElementById('view-' + view).classList.remove('hidden');
+      if (view === 'tickets') renderTicketsView();
+      if (view === 'owner') renderOwnerPanel();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // مودال ورود و ثبت‌نام
+    function openAuthModal(tab) {
+      document.getElementById('auth-modal').classList.remove('hidden');
+      switchAuthTab(tab);
+    }
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
+      document.getElementById('tab-login').className = isLogin
+        ? 'flex-1 py-2 rounded-lg text-sm font-bold bg-white shadow text-slate-800 transition'
+        : 'flex-1 py-2 rounded-lg text-sm font-bold text-slate-500 transition';
+      document.getElementById('tab-register').className = !isLogin
+        ? 'flex-1 py-2 rounded-lg text-sm font-bold bg-white shadow text-slate-800 transition'
+        : 'flex-1 py-2 rounded-lg text-sm font-bold text-slate-500 transition';
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const users = getUsers();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      if (users.some(u => u.email === email)) {
+        return alert('این ایمیل قبلاً ثبت شده است.');
+      }
+      // اولین کاربر ثبت‌نام‌شده به‌صورت خودکار مالک می‌شود
+      const isFirstUser = users.length === 0;
+      const newUser = {
+        id: Date.now(),
+        firstName: document.getElementById('reg-fname').value.trim(),
+        lastName: document.getElementById('reg-lname').value.trim(),
+        email,
+        phone: document.getElementById('reg-phone').value.trim(),
+        password: document.getElementById('reg-password').value,
+        role: isFirstUser ? 'owner' : 'user',
+        abilities: isFirstUser ? ['مدیریت کل', 'مالک'] : ['دانش‌آموز']
+      };
+      users.push(newUser);
+      localStorage.setItem(DB_KEYS.USERS, JSON.stringify(users));
+      localStorage.setItem(DB_KEYS.SESSION, JSON.stringify(newUser));
+      closeAuthModal();
+      updateAuthUI();
+      alert(isFirstUser
+        ? 'تبریک! شما اولین کاربر هستید و به‌طور خودکار مالک (Owner) سایت شدید.'
+        : 'ثبت‌نام با موفقیت انجام شد.');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const user = getUsers().find(u => u.email === email && u.password === password);
+      if (!user) return alert('ایمیل یا رمز عبور اشتباه است.');
+      localStorage.setItem(DB_KEYS.SESSION, JSON.stringify(user));
+      closeAuthModal();
+      updateAuthUI();
+    }
+
+    function logout() {
+      localStorage.removeItem(DB_KEYS.SESSION);
+      updateAuthUI();
+      switchView('home');
+    }
+
+    function updateAuthUI() {
+      const user = getCurrentUser();
+      const authBtns = document.getElementById('auth-buttons');
+      const userBadge = document.getElementById('user-badge');
+      const navOwner = document.getElementById('nav-owner');
+
+      if (user) {
+        authBtns.classList.add('hidden');
+        userBadge.classList.remove('hidden');
+        userBadge.classList.add('flex');
+        document.getElementById('header-user-name').textContent = `${user.firstName} ${user.lastName}`;
+        document.getElementById('header-user-role').textContent = user.role === 'owner' ? 'مالک (Owner)' : 'کاربر';
+        navOwner.classList.toggle('hidden', user.role !== 'owner');
+      } else {
+        authBtns.classList.remove('hidden');
+        userBadge.classList.add('hidden');
+        navOwner.classList.add('hidden');
+      }
+    }
+
+    // رندر محتوای صفحه اصلی
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition'
+          : 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition';
+      });
+      renderContent();
+    }
+
+    function renderContent() {
+      const items = getItems();
+      document.getElementById('stat-videos').textContent = items.filter(i => i.type === 'video').length;
+      document.getElementById('stat-questions').textContent = items.filter(i => i.type === 'question').length;
+      document.getElementById('stat-links').textContent = items.filter(i => i.type === 'link').length;
+
+      const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const filtered = items.filter(item => {
+        const matchType = currentFilter === 'all' || item.type === currentFilter;
+        const matchQuery = item.title.toLowerCase().includes(query) || item.category.toLowerCase().includes(query);
+        return matchType && matchQuery;
+      });
+
+      const grid = document.getElementById('content-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400">موردی یافت نشد.</div>`;
+        return;
+      }
+
+      const typeMeta = {
+        video: { label: 'ویدیو', color: 'bg-rose-50 text-rose-600', icon: 'fa-circle-play' },
+        question: { label: 'نمونه سوال', color: 'bg-emerald-50 text-emerald-600', icon: 'fa-file-pdf' },
+        link: { label: 'لینک آموزشی', color: 'bg-indigo-50 text-indigo-600', icon: 'fa-link' }
+      };
+
+      grid.innerHTML = filtered.map((item, idx) => {
+        const meta = typeMeta[item.type] || typeMeta.link;
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-hover flex flex-col justify-between animate-fade-up" style="animation-delay: ${idx * 60}ms">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg ${meta.color}">
+                  <i class="fa-solid ${meta.icon}"></i> ${meta.label}
+                </span>
+                <span class="text-xs text-slate-400">${item.category}</span>
+              </div>
+              <h3 class="font-bold text-slate-800 text-base mb-2">${item.title}</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4">${item.desc || ''}</p>
+            </div>
+            <a href="${item.url}" target="_blank" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold text-center transition">
+              مشاهده / دریافت <i class="fa-solid fa-arrow-left mr-1"></i>
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // افزودن محتوا توسط مالک
+    function openAddModal(type) {
+      const titles = { video: 'افزودن ویدیوی آموزشی', question: 'افزودن نمونه سوال', link: 'افزودن لینک / جزوه' };
+      document.getElementById('add-modal-title').textContent = titles[type];
+      document.getElementById('add-type').value = type;
+      document.getElementById('add-modal').classList.remove('hidden');
+    }
+
+    function handleAddContent(e) {
+      e.preventDefault();
+      const items = getItems();
+      items.unshift({
+        id: Date.now(),
+        type: document.getElementById('add-type').value,
+        title: document.getElementById('add-title').value.trim(),
+        category: document.getElementById('add-category').value.trim(),
+        url: document.getElementById('add-url').value.trim(),
+        desc: document.getElementById('add-desc').value.trim()
+      });
+      localStorage.setItem(DB_KEYS.ITEMS, JSON.stringify(items));
+      e.target.reset();
+      document.getElementById('add-modal').classList.add('hidden');
+      renderContent();
+      alert('محتوا با موفقیت منتشر شد.');
+    }
+
+    // پنل کاربری و تیکت‌ها
+    function renderTicketsView() {
+      const user = getCurrentUser();
+      document.getElementById('tickets-locked').classList.toggle('hidden', !!user);
+      document.getElementById('tickets-content').classList.toggle('hidden', !user);
+      if (!user) return;
+
+      document.getElementById('profile-name').textContent = `${user.firstName} ${user.lastName}`;
+      document.getElementById('profile-contact').textContent = `${user.email} | ${user.phone}`;
+      document.getElementById('profile-role-badge').textContent = user.role === 'owner' ? '👑 مالک سایت' : 'کاربر عادی';
+      document.getElementById('profile-badges').innerHTML = (user.abilities || []).map(a =>
+        `<span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold">${a}</span>`
+      ).join('');
+
+      const myTickets = getTickets().filter(t => t.userId === user.id);
+      const list = document.getElementById('user-tickets-list');
+      if (myTickets.length === 0) {
+        list.innerHTML = `<p class="text-sm text-slate-400">هنوز تیکتی ارسال نکرده‌اید.</p>`;
+        return;
+      }
+      list.innerHTML = myTickets.map(t => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+          <div class="flex justify-between items-center mb-1">
+            <h5 class="font-bold text-sm">${t.subject}</h5>
+            <span class="text-[11px] px-2 py-0.5 rounded-full ${t.reply ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+              ${t.reply ? 'پاسخ داده شده' : 'در انتظار پاسخ'}
+            </span>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">${t.message}</p>
+          ${t.reply ? `<div class="mt-2 p-3 rounded-lg bg-white border border-emerald-200 text-xs text-emerald-900"><strong>پاسخ پشتیبانی:</strong> ${t.reply}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function submitTicket(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const tickets = getTickets();
+      tickets.unshift({
+        id: Date.now(),
+        userId: user.id,
+        userName: `${user.firstName} ${user.lastName}`,
+        subject: document.getElementById('ticket-subject').value.trim(),
+        message: document.getElementById('ticket-message').value.trim(),
+        reply: ''
+      });
+      localStorage.setItem(DB_KEYS.TICKETS, JSON.stringify(tickets));
+      e.target.reset();
+      renderTicketsView();
+      alert('تیکت شما ثبت شد.');
+    }
+
+    // پنل مالک
+    function switchOwnerTab(tab) {
+      ['users', 'tickets', 'goftino'].forEach(t => {
+        document.getElementById('otab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.otab-btn').forEach(btn => {
+        const active = btn.dataset.otab === tab;
+        btn.className = active
+          ? 'otab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white transition'
+          : 'otab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600 transition';
+      });
+    }
+
+    function renderOwnerPanel() {
+      const users = getUsers();
+      document.getElementById('owner-users-table').innerHTML = users.map(u => `
+        <tr>
+          <td class="p-3 font-semibold">${u.firstName} ${u.lastName}</td>
+          <td class="p-3 text-xs text-slate-500">${u.email}<br>${u.phone}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs ${u.role === 'owner' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">${u.role === 'owner' ? 'مالک' : 'کاربر'}</span></td>
+          <td class="p-3">${(u.abilities || []).map(a => `<span class="inline-block text-[11px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md ml-1 mb-1">${a}</span>`).join('')}</td>
+          <td class="p-3">
+            <button onclick="addAbilityToUser(${u.id})" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs hover:bg-indigo-700 transition">افزودن قابلیت</button>
+          </td>
+        </tr>
+      `).join('');
+
+      const tickets = getTickets();
+      const tList = document.getElementById('owner-tickets-list');
+      tList.innerHTML = tickets.length ? tickets.map(t => `
+        <div class="p-4 rounded-xl border border-slate-200 space-y-2">
+          <div class="flex justify-between">
+            <strong class="text-sm">${t.subject} — <span class="text-indigo-600">${t.userName}</span></strong>
+          </div>
+          <p class="text-xs text-slate-600">${t.message}</p>
+          <div class="flex gap-2">
+            <input type="text" id="reply-${t.id}" value="${t.reply || ''}" placeholder="پاسخ مدیریت را بنویسید..." class="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs">
+            <button onclick="replyTicket(${t.id})" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold">ثبت پاسخ</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-sm text-slate-400">تیکتی ثبت نشده است.</p>';
+
+      document.getElementById('goftino-id-input').value = localStorage.getItem(DB_KEYS.GOFTINO) || '';
+    }
+
+    function addAbilityToUser(userId) {
+      const ability = prompt('نام قابلیت یا نقش جدید را وارد کنید (مثلاً: مدرس، پشتیبان، ویژه):');
+      if (!ability || !ability.trim()) return;
+      const users = getUsers();
+      const idx = users.findIndex(u => u.id === userId);
+      if (idx !== -1) {
+        users[idx].abilities = users[idx].abilities || [];
+        users[idx].abilities.push(ability.trim());
+        localStorage.setItem(DB_KEYS.USERS, JSON.stringify(users));
+        if (getCurrentUser()?.id === userId) {
+          localStorage.setItem(DB_KEYS.SESSION, JSON.stringify(users[idx]));
+        }
+        renderOwnerPanel();
+      }
+    }
+
+    function replyTicket(ticketId) {
+      const val = document.getElementById('reply-' + ticketId).value.trim();
+      const tickets = getTickets();
+      const idx = tickets.findIndex(t => t.id === ticketId);
+      if (idx !== -1) {
+        tickets[idx].reply = val;
+        localStorage.setItem(DB_KEYS.TICKETS, JSON.stringify(tickets));
+        alert('پاسخ ذخیره شد.');
+        renderOwnerPanel();
+      }
+    }
+
+    // ذخیره و تزریق گفتینو
+    function saveGoftino(e) {
+      e.preventDefault();
+      const id = document.getElementById('goftino-id-input').value.trim();
+      if (!id) return;
+      localStorage.setItem(DB_KEYS.GOFTINO, id);
+      injectGoftino(id);
+      alert('شناسه گفتینو ذخیره و فعال شد.');
+    }
+
+    function injectGoftino(widgetId) {
+      if (document.getElementById('goftino-script')) return;
+      const i = widgetId, a = document, d = window;
+      function g() {
+        const gEl = a.createElement("script");
+        gEl.id = "goftino-script";
+        gEl.type = "text/javascript";
+        gEl.async = true;
+        const s = "https://www.goftino.com/widget/" + i;
+        const l = localStorage.getItem("goftino_" + i);
+        gEl.src = l ? s + "?o=" + l : s;
+        a.getElementsByTagName("head")[0].appendChild(gEl);
+      }
+      "complete" === a.readyState ? g() : d.attachEvent ? d.attachEvent("onload", g) : d.addEventListener("load", g, false);
+    }
+
+    initData();
+  </script>
 </body>
 </html>
