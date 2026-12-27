@@ -3,42 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>آموزشینو | پلتفرم انیمیشنی پایه هفتم</title>
+  <title>آموزشینو | پلتفرم پایه هفتم</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     * { font-family: 'Vazirmatn', sans-serif; box-sizing: border-box; }
     body {
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 50%, #fdf2f8 100%);
+      background: linear-gradient(135deg, #fff7ed 0%, #eff6ff 50%, #fdf4ff 100%);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* انیمیشن‌های نرم و شاد نوجوان‌پسند */
     @keyframes float {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+      50% { transform: translateY(-6px); }
     }
     .animate-float { animation: float 4s ease-in-out infinite; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .fade-in { animation: fadeIn 0.35s ease-out forwards; }
+    .fade-in { animation: fadeIn 0.3s ease-out forwards; }
 
-    /* افکت سه‌بعدی چرخان کتاب‌ها (جلو و پشت جلد) */
     .book-scene {
-      perspective: 1200px;
-      height: 290px;
+      perspective: 900px;
+      height: 270px;
     }
     .book-card {
       width: 100%;
       height: 100%;
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+      transition: transform 0.55s ease;
       cursor: pointer;
     }
     .book-card.flipped {
@@ -48,9 +46,9 @@
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
-      border-radius: 1rem;
+      border-radius: 1.25rem;
       overflow: hidden;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
     }
     .book-back {
       transform: rotateY(180deg);
@@ -60,24 +58,22 @@
       right: 0;
       top: 0;
       bottom: 0;
-      width: 14px;
-      background: rgba(0, 0, 0, 0.18);
-      border-left: 1px solid rgba(255, 255, 255, 0.25);
+      width: 10px;
+      background: rgba(255, 255, 255, 0.25);
     }
 
-    /* اسکرول‌بار نرم */
     ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
 <body class="text-slate-800">
 
   <!-- مودال خوش‌آمدگویی و تعهد ضدتقلب -->
-  <div id="welcomeModal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl border-4 border-indigo-100 fade-in text-center">
-      <div class="w-16 h-16 bg-gradient-to-tr from-indigo-500 to-purple-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl shadow-lg animate-float">
+  <div id="welcomeModal" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl border-2 border-sky-100 fade-in text-center">
+      <div class="w-16 h-16 bg-gradient-to-tr from-sky-500 to-teal-400 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl shadow-md animate-float">
         <i class="fa-solid fa-graduation-cap"></i>
       </div>
       <h2 class="text-2xl font-extrabold text-slate-800 mb-3">به آموزشینو (پایه هفتم) خوش آمدید!</h2>
@@ -86,38 +82,38 @@
         سایت ما برای هیچ گونه تقلب طراحی نشده است و برای یادگیری بهتر دانش آموزان است.
       </div>
       <p class="text-slate-500 text-xs mb-6">با ورود به سایت، این قانون را می‌پذیرید و متعهد می‌شوید از آزمون‌ها و منابع فقط برای یادگیری استفاده کنید.</p>
-      <button onclick="closeWelcomeModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-indigo-600 to-blue-500 text-white font-bold text-base shadow-lg hover:scale-[1.02] transition active:scale-95">
+      <button onclick="closeWelcomeModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-sky-600 to-teal-500 text-white font-bold text-base shadow hover:brightness-105 transition active:scale-95">
         متوجه شدم و شروع یادگیری
       </button>
     </div>
   </div>
 
   <!-- هدر -->
-  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-indigo-100 shadow-sm">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-pink-500 text-white flex items-center justify-center text-xl shadow-md">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-orange-400 text-white flex items-center justify-center text-xl shadow-sm">
           <i class="fa-solid fa-book-open-reader"></i>
         </div>
         <div>
-          <h1 class="text-xl font-black bg-gradient-to-l from-indigo-600 to-purple-600 bg-clip-text text-transparent">آموزشینو</h1>
-          <p class="text-[11px] font-semibold text-slate-500">پلتفرم انیمیشنی و هوشمند پایه هفتم</p>
+          <h1 class="text-xl font-black bg-gradient-to-l from-sky-600 to-teal-600 bg-clip-text text-transparent">آموزشینو</h1>
+          <p class="text-[11px] font-semibold text-slate-500">پلتفرم پایه هفتم</p>
         </div>
       </div>
 
       <!-- ناوبری -->
       <nav class="flex flex-wrap items-center gap-2 text-sm font-bold">
-        <button onclick="switchSection('books')" id="nav-books" class="nav-btn px-4 py-2 rounded-xl bg-indigo-600 text-white shadow-sm transition">
-          <i class="fa-solid fa-books ml-1"></i> کتابخانه سه‌بعدی
+        <button onclick="switchSection('books')" id="nav-books" class="nav-btn px-4 py-2 rounded-xl bg-sky-600 text-white shadow-sm transition">
+          <i class="fa-solid fa-books ml-1"></i> کتاب‌ها
         </button>
-        <button onclick="switchSection('exams')" id="nav-exams" class="nav-btn px-4 py-2 rounded-xl text-slate-600 hover:bg-indigo-50 transition">
+        <button onclick="switchSection('exams')" id="nav-exams" class="nav-btn px-4 py-2 rounded-xl text-slate-600 hover:bg-sky-50 transition">
           <i class="fa-solid fa-file-signature ml-1"></i> آزمون و کارنامه
         </button>
-        <button onclick="switchSection('rules')" id="nav-rules" class="nav-btn px-4 py-2 rounded-xl text-slate-600 hover:bg-indigo-50 transition">
+        <button onclick="switchSection('rules')" id="nav-rules" class="nav-btn px-4 py-2 rounded-xl text-slate-600 hover:bg-sky-50 transition">
           <i class="fa-solid fa-scale-balanced ml-1"></i> قوانین
         </button>
         <button onclick="switchSection('owner')" id="nav-owner" class="hidden nav-btn px-4 py-2 rounded-xl bg-amber-100 text-amber-800 hover:bg-amber-200 transition">
-          <i class="fa-solid fa-crown ml-1"></i> بخش مالک سایت
+          <i class="fa-solid fa-crown ml-1"></i> مدیریت کاربران و محتوا
         </button>
       </nav>
 
@@ -129,15 +125,15 @@
   <!-- محتوای اصلی -->
   <main class="max-w-7xl mx-auto px-4 py-8">
 
-    <!-- بخش کتابخانه سه‌بعدی -->
+    <!-- بخش کتاب‌ها -->
     <section id="section-books" class="fade-in">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h2 class="text-2xl font-black text-slate-800">کتاب‌های درسی پایه هفتم</h2>
-          <p class="text-sm text-slate-500 mt-1">روی دکمه «چرخش کتاب» بزنید تا پشت جلد و لیست PDFها و آزمون‌های آن کتاب را ببینید.</p>
+          <p class="text-sm text-slate-500 mt-1">روی «پشت جلد» بزنید تا خلاصه کتاب را ببینید یا وارد PDFها و آزمون‌هایش شوید.</p>
         </div>
-        <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-2xl shadow-sm border border-indigo-100">
-          <i class="fa-solid fa-magnifying-glass text-indigo-400"></i>
+        <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-2xl shadow-sm border border-sky-100">
+          <i class="fa-solid fa-magnifying-glass text-sky-400"></i>
           <input id="bookSearch" oninput="renderBooks()" type="text" placeholder="جستجوی کتاب..." class="outline-none text-sm bg-transparent w-40 md:w-52">
         </div>
       </div>
@@ -147,10 +143,9 @@
 
     <!-- بخش یکپارچه آزمون و کارنامه -->
     <section id="section-exams" class="hidden fade-in">
-      <div class="bg-white rounded-3xl p-4 md:p-6 shadow-md border border-indigo-100">
-        <!-- تب‌های داخلی یکپارچه -->
+      <div class="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-sky-100">
         <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-4 mb-6">
-          <button onclick="switchExamTab('list')" id="exam-tab-list" class="px-5 py-2.5 rounded-2xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition">
+          <button onclick="switchExamTab('list')" id="exam-tab-list" class="px-5 py-2.5 rounded-2xl text-sm font-bold bg-sky-600 text-white shadow-sm transition">
             <i class="fa-solid fa-list-check ml-1"></i> لیست آزمون‌ها
           </button>
           <button onclick="switchExamTab('results')" id="exam-tab-results" class="px-5 py-2.5 rounded-2xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
@@ -158,15 +153,10 @@
           </button>
         </div>
 
-        <!-- تب لیست آزمون‌ها -->
         <div id="examTabContent-list">
           <div id="examsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </div>
-
-        <!-- تب در حال برگزاری آزمون -->
         <div id="examTabContent-taking" class="hidden"></div>
-
-        <!-- تب کارنامه و نتایج من -->
         <div id="examTabContent-results" class="hidden">
           <div id="resultsContainer" class="space-y-4"></div>
         </div>
@@ -175,40 +165,40 @@
 
     <!-- بخش قوانین -->
     <section id="section-rules" class="hidden fade-in">
-      <div class="max-w-3xl mx-auto bg-white rounded-3xl p-6 md:p-10 shadow-md border border-indigo-100">
-        <div class="flex items-center gap-3 mb-6">
-          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl">
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl p-6 md:p-9 shadow-sm border border-sky-100">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl">
             <i class="fa-solid fa-shield-halved"></i>
           </div>
-          <h2 class="text-2xl font-black text-slate-800">قوانین و هدف آموزشینو</h2>
+          <h2 class="text-2xl font-black text-slate-800">قوانین سایت</h2>
         </div>
-        <div class="bg-amber-50 border-r-4 border-amber-500 p-5 rounded-2xl text-amber-950 font-bold text-base leading-8 mb-6">
+        <div class="bg-amber-50 border-r-4 border-amber-400 p-4 rounded-2xl text-amber-950 font-bold text-base leading-8 mb-5">
           سایت ما برای هیچ گونه تقلب طراحی نشده است و برای یادگیری بهتر دانش آموزان است.
         </div>
         <ul class="space-y-3 text-slate-600 text-sm leading-7 list-disc pr-5">
-          <li>این پلتفرم صرفاً جهت تمرین، مرور دروس و خودآزمایی دانش‌آموزان <strong>پایه هفتم</strong> ساخته شده است.</li>
-          <li>آزمون‌ها می‌توانند به صورت تستی (تصحیح اتوماتیک) یا تشریحی (تصحیح دستی توسط مالک سایت) برگزار شوند.</li>
-          <li>استفاده از محتوا و آزمون‌ها برای تقلب در امتحانات مدرسه ممنوع است و مسئولیت استفاده نادرست بر عهده کاربر است.</li>
-          <li>اولین کاربری که در سایت ثبت‌نام می‌کند، به‌صورت خودکار به عنوان <strong>مالک اصلی سایت</strong> شناخته می‌شود و دسترسی مدیریت کاربران، کتاب‌ها و آزمون‌ها را دارد.</li>
+          <li>محتوا و آزمون‌ها صرفاً برای تمرین و یادگیری درس‌های <strong>پایه هفتم</strong> در نظر گرفته شده‌اند.</li>
+          <li>در زمان ثبت‌نام، وارد کردن شماره تماس الزامی است تا حساب کاربری به‌درستی ثبت شود.</li>
+          <li>سطح دسترسی هر حساب به آزمون‌ها، فایل‌ها و مدیریت توسط حساب مالک قابل تنظیم است.</li>
         </ul>
       </div>
     </section>
 
-    <!-- بخش مدیریت مالک اصلی (فقط برای اولین کاربر ثبت‌نام‌کننده نمایش داده می‌شود) -->
+    <!-- بخش مدیریت کاربران و محتوا -->
     <section id="section-owner" class="hidden fade-in">
-      <div class="bg-white rounded-3xl p-5 md:p-8 shadow-md border border-amber-200">
+      <div class="bg-white rounded-3xl p-5 md:p-8 shadow-sm border border-amber-200">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
             <h2 class="text-2xl font-black text-slate-800 flex items-center gap-2">
-              <i class="fa-solid fa-crown text-amber-500"></i> مدیریت سایت (مخصوص مالک اصلی)
+              <i class="fa-solid fa-crown text-amber-500"></i> مدیریت سایت
             </h2>
-            <p class="text-sm text-slate-500 mt-1">شما به عنوان اولین کاربر ثبت‌نام‌کننده، مالک اصلی این سایت هستید.</p>
+            <p class="text-sm text-slate-500 mt-1">مدیریت اطلاعات ثبت‌نامی، دسترسی کامل کاربران، آزمون‌ها، PDFها و گفتینو.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="switchOwnerTab('users')" id="owner-tab-users" class="px-4 py-2 rounded-xl text-sm font-bold bg-amber-500 text-white">کاربران و دسترسی‌ها</button>
             <button onclick="switchOwnerTab('createExam')" id="owner-tab-createExam" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">ساخت آزمون جدید</button>
             <button onclick="switchOwnerTab('grading')" id="owner-tab-grading" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">تصحیح دستی آزمون‌ها</button>
             <button onclick="switchOwnerTab('addPdf')" id="owner-tab-addPdf" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">افزودن PDF به کتاب</button>
+            <button onclick="switchOwnerTab('goftino')" id="owner-tab-goftino" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">گفتینو</button>
           </div>
         </div>
 
@@ -216,6 +206,7 @@
         <div id="ownerTab-createExam" class="hidden"></div>
         <div id="ownerTab-grading" class="hidden"></div>
         <div id="ownerTab-addPdf" class="hidden"></div>
+        <div id="ownerTab-goftino" class="hidden"></div>
       </div>
     </section>
 
@@ -228,28 +219,31 @@
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div class="flex gap-2 mb-5 bg-slate-100 p-1 rounded-2xl">
-        <button id="authTabLogin" onclick="setAuthMode('login')" class="flex-1 py-2 rounded-xl text-sm font-bold bg-white shadow text-indigo-600">ورود</button>
+        <button id="authTabLogin" onclick="setAuthMode('login')" class="flex-1 py-2 rounded-xl text-sm font-bold bg-white shadow text-sky-600">ورود</button>
         <button id="authTabRegister" onclick="setAuthMode('register')" class="flex-1 py-2 rounded-xl text-sm font-bold text-slate-500">ثبت‌نام</button>
       </div>
 
-      <div id="ownerNotice" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
-        <i class="fa-solid fa-crown ml-1"></i> هنوز مالکی ثبت نشده است! اولین نفری که ثبت‌نام کند، مالک اصلی سایت می‌شود.
-      </div>
-
       <form id="authForm" onsubmit="handleAuth(event)" class="space-y-4">
-        <div id="registerNameField" class="hidden">
-          <label class="block text-xs font-bold text-slate-600 mb-1">نام و نام خانوادگی</label>
-          <input id="authFullName" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-indigo-500 text-sm" placeholder="مثلاً: علی محمدی">
+        <div id="registerFields" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">نام و نام خانوادگی</label>
+            <input id="authFullName" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-sky-500 text-sm" placeholder="مثلاً: علی محمدی">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">شماره موبایل</label>
+            <input id="authPhone" type="tel" pattern="09[0-9]{9}" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-sky-500 text-sm" placeholder="مثلاً: 09123456789">
+            <p class="text-[11px] text-slate-400 mt-1">برای ثبت حساب و ارتباط با پشتیبانی شماره موبایل لازم است.</p>
+          </div>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">نام کاربری</label>
-          <input id="authUsername" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-indigo-500 text-sm" placeholder="نام کاربری انگلیسی یا فارسی">
+          <input id="authUsername" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-sky-500 text-sm" placeholder="نام کاربری">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">رمز عبور</label>
-          <input id="authPassword" type="password" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-indigo-500 text-sm" placeholder="رمز عبور">
+          <input id="authPassword" type="password" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-sky-500 text-sm" placeholder="رمز عبور">
         </div>
-        <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition">ورود به حساب</button>
+        <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-xl bg-sky-600 text-white font-bold text-sm hover:bg-sky-700 transition">ورود به حساب</button>
       </form>
     </div>
   </div>
@@ -264,52 +258,23 @@
     </div>
   </div>
 
-  <!-- ویجت چت پشتیبانی شناور (شبیه به گفتینو) -->
-  <!-- نکته: برای اتصال گفتینوی واقعی، می‌توانید اسکریپت گفتینو را قبل از </body> قرار دهید -->
-  <div class="fixed bottom-5 left-5 z-40">
-    <div id="chatBox" class="hidden mb-3 w-80 bg-white rounded-3xl shadow-2xl border border-indigo-100 overflow-hidden fade-in">
-      <div class="bg-gradient-to-l from-indigo-600 to-purple-600 text-white p-4 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i class="fa-solid fa-headset"></i></div>
-          <div>
-            <p class="font-bold text-sm">پشتیبانی آموزشینو</p>
-            <p class="text-[10px] text-indigo-100">پیام خود را ثبت کنید</p>
-          </div>
-        </div>
-        <button onclick="toggleChat()" class="text-white/80 hover:text-white"><i class="fa-solid fa-chevron-down"></i></button>
-      </div>
-      <div id="chatMessages" class="h-60 overflow-y-auto p-3 space-y-2 bg-slate-50 text-xs">
-        <div class="bg-white p-2.5 rounded-2xl rounded-tr-none shadow-sm text-slate-700 border border-slate-100">
-          سلام! سوالی درباره کتاب‌ها یا آزمون‌های پایه هفتم داری؟ همینجا پیام بده.
-        </div>
-      </div>
-      <form onsubmit="sendChatMessage(event)" class="p-2.5 border-t border-slate-100 flex gap-2 bg-white">
-        <input id="chatInput" type="text" placeholder="پیام خود را بنویسید..." class="flex-1 text-xs px-3 py-2 rounded-xl bg-slate-100 outline-none focus:ring-2 focus:ring-indigo-300">
-        <button type="submit" class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center hover:bg-indigo-700 transition">
-          <i class="fa-solid fa-paper-plane text-xs"></i>
-        </button>
-      </form>
-    </div>
-    <button onclick="toggleChat()" class="w-14 h-14 rounded-full bg-gradient-to-tr from-indigo-600 to-pink-500 text-white shadow-xl flex items-center justify-center text-2xl hover:scale-110 transition active:scale-95">
-      <i class="fa-solid fa-comments"></i>
-    </button>
-  </div>
+  <!-- محل تزریق کد گفتینو -->
+  <div id="goftinoSlot"></div>
 
   <script>
-    // ================== داده‌های اولیه و ذخیره‌سازی محلی ==================
-    const STORAGE_KEY = 'amoozeshino_v2_data';
+    const STORAGE_KEY = 'amoozeshino_v4_data';
 
     const DEFAULT_BOOKS = [
-      { id: 'math', title: 'ریاضی هفتم', color: 'from-blue-500 to-indigo-600', icon: 'fa-square-root-variable', desc: 'راهبردهای حل مسئله، اعداد صحیح، جبر و معادله، هندسه و آمار.', pdfs: [{ title: 'نمونه سوال نوبت اول ریاضی', url: '#' }] },
-      { id: 'science', title: 'علوم تجربی هفتم', color: 'from-emerald-500 to-teal-600', icon: 'fa-flask-vial', desc: 'تجربه و تفکر، اندازه‌گیری، اتم‌ها، انرژی و زیست‌شناسی پایه هفتم.', pdfs: [{ title: 'آزمون جامع فصل ۱ تا ۴ علوم', url: '#' }] },
-      { id: 'farsi', title: 'فارسی هفتم', color: 'from-rose-500 to-pink-600', icon: 'fa-feather-pointed', desc: 'آفرینش، دانایی و هوشیاری، اخلاق زندگی، شعر و نثر کهن.', pdfs: [] },
-      { id: 'english', title: 'زبان انگلیسی هفتم', color: 'from-violet-500 to-purple-600', icon: 'fa-language', desc: 'Prospect 1: مکالمه‌های روزمره، الفبا، شغل‌ها و خانواده.', pdfs: [] },
-      { id: 'arabic', title: 'عربی هفتم', color: 'from-amber-500 to-orange-600', icon: 'fa-book-quran', desc: 'قواعد ساده عربی، افعال، واژگان و ترجمه متون قرآنی و درسی.', pdfs: [] },
-      { id: 'social', title: 'مطالعات اجتماعی هفتم', color: 'from-cyan-500 to-sky-600', icon: 'fa-earth-asia', desc: 'حقوق و مسئولیت‌ها، جغرافیای ایران و تاریخ ایران باستان.', pdfs: [] },
-      { id: 'heaven', title: 'پیام‌های آسمان هفتم', color: 'from-lime-500 to-green-600', icon: 'fa-star-and-crescent', desc: 'شناخت آفریننده، نماز، اخلاق اسلامی و سیره ائمه.', pdfs: [] },
-      { id: 'quran', title: 'آموزش قرآن هفتم', color: 'from-teal-500 to-emerald-700', icon: 'fa-mosque', desc: 'روان‌خوانی، مفاهیم آیات و انس با قرآن کریم.', pdfs: [] },
-      { id: 'work', title: 'کار و فناوری هفتم', color: 'from-slate-600 to-slate-800', icon: 'fa-gears', desc: 'تفکر و فناوری، جستجوی هوشمند، کار با رایانه و کارگاه‌ها.', pdfs: [] },
-      { id: 'culture', title: 'فرهنگ و هنر هفتم', color: 'from-fuchsia-500 to-pink-600', icon: 'fa-palette', desc: 'خوشنویسی، طراحی، سفالگری و آشنایی با هنرهای ایرانی.', pdfs: [] }
+      { id: 'math', title: 'ریاضی هفتم', color: 'from-sky-500 to-blue-600', icon: 'fa-square-root-variable', desc: 'راهبردهای حل مسئله، اعداد صحیح، جبر و معادله، هندسه و آمار.', pdfs: [{ title: 'نمونه سوال نوبت اول ریاضی', url: '#' }] },
+      { id: 'science', title: 'علوم تجربی هفتم', color: 'from-teal-500 to-emerald-600', icon: 'fa-flask-vial', desc: 'تجربه و تفکر، اندازه‌گیری، اتم‌ها، انرژی و زیست‌شناسی پایه هفتم.', pdfs: [{ title: 'آزمون جامع فصل ۱ تا ۴ علوم', url: '#' }] },
+      { id: 'farsi', title: 'فارسی هفتم', color: 'from-rose-400 to-pink-500', icon: 'fa-feather-pointed', desc: 'آفرینش، دانایی و هوشیاری، اخلاق زندگی، شعر و نثر کهن.', pdfs: [] },
+      { id: 'english', title: 'زبان انگلیسی هفتم', color: 'from-indigo-400 to-sky-500', icon: 'fa-language', desc: 'مکالمه‌های روزمره، الفبا، شغل‌ها و خانواده.', pdfs: [] },
+      { id: 'arabic', title: 'عربی هفتم', color: 'from-amber-400 to-orange-500', icon: 'fa-book-quran', desc: 'قواعد ساده عربی، افعال، واژگان و ترجمه متون درسی.', pdfs: [] },
+      { id: 'social', title: 'مطالعات اجتماعی هفتم', color: 'from-cyan-500 to-teal-500', icon: 'fa-earth-asia', desc: 'حقوق و مسئولیت‌ها، جغرافیای ایران و تاریخ ایران باستان.', pdfs: [] },
+      { id: 'heaven', title: 'پیام‌های آسمان هفتم', color: 'from-lime-500 to-emerald-500', icon: 'fa-star-and-crescent', desc: 'شناخت آفریننده، نماز، اخلاق اسلامی و سیره ائمه.', pdfs: [] },
+      { id: 'quran', title: 'آموزش قرآن هفتم', color: 'from-emerald-500 to-teal-600', icon: 'fa-mosque', desc: 'روان‌خوانی، مفاهیم آیات و انس با قرآن کریم.', pdfs: [] },
+      { id: 'work', title: 'کار و فناوری هفتم', color: 'from-slate-500 to-slate-700', icon: 'fa-gears', desc: 'تفکر و فناوری، جستجوی هوشمند و کارگاه‌ها.', pdfs: [] },
+      { id: 'culture', title: 'فرهنگ و هنر هفتم', color: 'from-orange-400 to-rose-500', icon: 'fa-palette', desc: 'خوشنویسی، طراحی، سفالگری و آشنایی با هنرهای ایرانی.', pdfs: [] }
     ];
 
     const DEFAULT_EXAMS = [
@@ -317,7 +282,7 @@
         id: 'ex1',
         bookId: 'math',
         title: 'آزمونک فصل اول ریاضی (تستی)',
-        mode: 'auto', // auto | manual
+        mode: 'auto',
         questions: [
           { type: 'mcq', text: 'حاصل عبارت (-5) + (+8) کدام است؟', options: ['+3', '-3', '+13', '-13'], correct: 0 },
           { type: 'mcq', text: 'قرینه عدد -12 چیست؟', options: ['-12', '+12', '0', '1/12'], correct: 1 }
@@ -340,12 +305,12 @@
         try { return JSON.parse(raw); } catch (e) {}
       }
       return {
-        users: [], // اولین نفری که ثبت‌نام کند isOwner: true می‌شود
+        users: [],
         currentUser: null,
         books: DEFAULT_BOOKS,
         exams: DEFAULT_EXAMS,
         submissions: [],
-        chat: []
+        goftinoCode: ''
       };
     }
 
@@ -357,36 +322,60 @@
     let authMode = 'login';
     let currentExam = null;
 
-    // ================== شروع برنامه ==================
+    function getUserPerms(user) {
+      if (!user) return { exams: false, pdfs: false, manage: false };
+      if (user.isOwner) return { exams: true, pdfs: true, manage: true };
+      return Object.assign({ exams: true, pdfs: true, manage: false }, user.permissions || {});
+    }
+
+    function applyGoftinoCode() {
+      const slot = document.getElementById('goftinoSlot');
+      slot.innerHTML = '';
+      const rawCode = (state.goftinoCode || '').trim();
+      if (!rawCode) return;
+
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = rawCode;
+
+      wrapper.querySelectorAll('script').forEach(oldScript => {
+        const s = document.createElement('script');
+        Array.from(oldScript.attributes).forEach(attr => s.setAttribute(attr.name, attr.value));
+        s.textContent = oldScript.textContent;
+        slot.appendChild(s);
+        oldScript.remove();
+      });
+
+      Array.from(wrapper.childNodes).forEach(node => slot.appendChild(node));
+    }
+
     function init() {
       renderUserArea();
       renderBooks();
       renderExamsList();
       renderResults();
-      renderChat();
+      applyGoftinoCode();
     }
 
     function closeWelcomeModal() {
       document.getElementById('welcomeModal').classList.add('hidden');
     }
 
-    // ================== ناوبری ==================
     function switchSection(name) {
       ['books', 'exams', 'rules', 'owner'].forEach(s => {
         document.getElementById('section-' + s).classList.add('hidden');
         const btn = document.getElementById('nav-' + s);
-        if (btn) {
-          btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
-          if (s !== 'owner') btn.classList.add('text-slate-600');
+        if (btn && s !== 'owner') {
+          btn.classList.remove('bg-sky-600', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600');
         }
       });
       document.getElementById('section-' + name).classList.remove('hidden');
       const activeBtn = document.getElementById('nav-' + name);
       if (activeBtn && name !== 'owner') {
-        activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+        activeBtn.classList.add('bg-sky-600', 'text-white', 'shadow-sm');
         activeBtn.classList.remove('text-slate-600');
       }
-      if (name === 'owner' && isOwner()) {
+      if (name === 'owner' && getUserPerms(state.currentUser).manage) {
         switchOwnerTab('users');
       }
       if (name === 'exams') {
@@ -395,24 +384,16 @@
       }
     }
 
-    // ================== احراز هویت (اولین ثبت‌نام = مالک اصلی) ==================
-    function isOwner() {
-      return state.currentUser && state.currentUser.isOwner === true;
-    }
-
     function renderUserArea() {
       const area = document.getElementById('userArea');
       const ownerNav = document.getElementById('nav-owner');
+      const perms = getUserPerms(state.currentUser);
 
       if (state.currentUser) {
-        if (state.currentUser.isOwner) {
-          ownerNav.classList.remove('hidden');
-        } else {
-          ownerNav.classList.add('hidden');
-        }
+        ownerNav.classList.toggle('hidden', !perms.manage);
         area.innerHTML = `
-          <div class="flex items-center gap-2 bg-indigo-50 px-3 py-1.5 rounded-2xl border border-indigo-100">
-            <span class="text-xs font-bold text-indigo-800">
+          <div class="flex items-center gap-2 bg-sky-50 px-3 py-1.5 rounded-2xl border border-sky-100">
+            <span class="text-xs font-bold text-sky-900">
               ${state.currentUser.isOwner ? '<i class="fa-solid fa-crown text-amber-500 ml-1"></i>' : '<i class="fa-solid fa-user ml-1"></i>'}
               ${state.currentUser.fullName || state.currentUser.username}
             </span>
@@ -422,8 +403,8 @@
       } else {
         ownerNav.classList.add('hidden');
         area.innerHTML = `
-          <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-white border border-indigo-200 text-indigo-600 text-xs font-bold hover:bg-indigo-50 transition">ورود</button>
-          <button onclick="openAuthModal('register')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition shadow-sm">ثبت‌نام</button>
+          <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-white border border-sky-200 text-sky-700 text-xs font-bold hover:bg-sky-50 transition">ورود</button>
+          <button onclick="openAuthModal('register')" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold hover:bg-sky-700 transition shadow-sm">ثبت‌نام</button>
         `;
       }
     }
@@ -441,23 +422,22 @@
       authMode = mode;
       const loginTab = document.getElementById('authTabLogin');
       const regTab = document.getElementById('authTabRegister');
-      const nameField = document.getElementById('registerNameField');
+      const regFields = document.getElementById('registerFields');
+      const phoneInput = document.getElementById('authPhone');
       const submitBtn = document.getElementById('authSubmitBtn');
-      const ownerNotice = document.getElementById('ownerNotice');
 
       if (mode === 'register') {
-        regTab.className = 'flex-1 py-2 rounded-xl text-sm font-bold bg-white shadow text-indigo-600';
+        regTab.className = 'flex-1 py-2 rounded-xl text-sm font-bold bg-white shadow text-sky-600';
         loginTab.className = 'flex-1 py-2 rounded-xl text-sm font-bold text-slate-500';
-        nameField.classList.remove('hidden');
+        regFields.classList.remove('hidden');
+        phoneInput.required = true;
         submitBtn.textContent = 'ثبت‌نام و ورود';
-        if (state.users.length === 0) ownerNotice.classList.remove('hidden');
-        else ownerNotice.classList.add('hidden');
       } else {
-        loginTab.className = 'flex-1 py-2 rounded-xl text-sm font-bold bg-white shadow text-indigo-600';
+        loginTab.className = 'flex-1 py-2 rounded-xl text-sm font-bold bg-white shadow text-sky-600';
         regTab.className = 'flex-1 py-2 rounded-xl text-sm font-bold text-slate-500';
-        nameField.classList.add('hidden');
+        regFields.classList.add('hidden');
+        phoneInput.required = false;
         submitBtn.textContent = 'ورود به حساب';
-        ownerNotice.classList.add('hidden');
       }
     }
 
@@ -466,10 +446,15 @@
       const username = document.getElementById('authUsername').value.trim();
       const password = document.getElementById('authPassword').value.trim();
       const fullName = document.getElementById('authFullName').value.trim();
+      const phone = document.getElementById('authPhone').value.trim();
 
       if (authMode === 'register') {
         if (state.users.some(u => u.username === username)) {
           alert('این نام کاربری قبلاً ثبت شده است!');
+          return;
+        }
+        if (!/^09\d{9}$/.test(phone)) {
+          alert('لطفاً شماره موبایل معتبر ۱۱ رقمی (مثل 09123456789) وارد کنید.');
           return;
         }
         const isFirstUser = state.users.length === 0;
@@ -478,8 +463,9 @@
           username,
           password,
           fullName: fullName || username,
+          phone,
           isOwner: isFirstUser,
-          hasAccess: true, // به طور پیش‌فرض دسترسی دارد، مالک می‌تواند تغییر دهد
+          permissions: { exams: true, pdfs: true, manage: false },
           registeredAt: new Date().toLocaleDateString('fa-IR')
         };
         state.users.push(newUser);
@@ -487,11 +473,7 @@
         saveState();
         closeAuthModal();
         renderUserArea();
-        if (isFirstUser) {
-          alert('ثبت‌نام با موفقیت انجام شد! شما به عنوان اولین کاربر، «مالک اصلی سایت» هستید.');
-        } else {
-          alert('ثبت‌نام با موفقیت انجام شد!');
-        }
+        alert('ثبت‌نام با موفقیت انجام شد!');
       } else {
         const found = state.users.find(u => u.username === username && u.password === password);
         if (!found) {
@@ -514,7 +496,6 @@
       switchSection('books');
     }
 
-    // ================== کتابخانه سه‌بعدی چرخان ==================
     function renderBooks() {
       const q = (document.getElementById('bookSearch')?.value || '').trim();
       const grid = document.getElementById('booksGrid');
@@ -525,7 +506,6 @@
         return `
           <div class="book-scene">
             <div class="book-card" id="book-card-${book.id}">
-              <!-- روی جلد -->
               <div class="book-face bg-gradient-to-br ${book.color} text-white p-5 flex flex-col justify-between">
                 <div class="book-spine"></div>
                 <div class="flex items-start justify-between pr-2">
@@ -537,7 +517,7 @@
                   <p class="text-xs text-white/85">${book.pdfs.length} فایل PDF • ${examCount} آزمون</p>
                 </div>
                 <div class="flex gap-2 pr-2">
-                  <button onclick="flipBook('${book.id}')" class="flex-1 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold backdrop-blur-sm transition">
+                  <button onclick="flipBook('${book.id}')" class="flex-1 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold transition">
                     <i class="fa-solid fa-rotate ml-1"></i> پشت جلد
                   </button>
                   <button onclick="openBookModal('${book.id}')" class="flex-1 py-2 rounded-xl bg-white text-slate-800 hover:bg-slate-100 text-xs font-bold shadow transition">
@@ -546,14 +526,13 @@
                 </div>
               </div>
 
-              <!-- پشت جلد -->
-              <div class="book-face book-back bg-white border-2 border-indigo-100 p-5 flex flex-col justify-between">
+              <div class="book-face book-back bg-white border-2 border-sky-100 p-5 flex flex-col justify-between">
                 <div>
-                  <h4 class="font-black text-indigo-700 text-base mb-2">${book.title}</h4>
+                  <h4 class="font-black text-sky-700 text-base mb-2">${book.title}</h4>
                   <p class="text-xs text-slate-600 leading-6">${book.desc}</p>
                 </div>
                 <div class="space-y-2">
-                  <button onclick="openBookModal('${book.id}')" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">
+                  <button onclick="openBookModal('${book.id}')" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold hover:bg-sky-700 transition">
                     ورود به PDFها و آزمون‌ها
                   </button>
                   <button onclick="flipBook('${book.id}')" class="w-full py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition">
@@ -574,30 +553,36 @@
     function openBookModal(bookId) {
       const book = state.books.find(b => b.id === bookId);
       const bookExams = state.exams.filter(ex => ex.bookId === bookId);
+      const perms = getUserPerms(state.currentUser);
       const content = document.getElementById('bookModalContent');
 
       content.innerHTML = `
         <h3 class="text-xl font-black text-slate-800 mb-4 flex items-center gap-2">
-          <i class="fa-solid ${book.icon} text-indigo-600"></i> ${book.title}
+          <i class="fa-solid ${book.icon} text-sky-600"></i> ${book.title}
         </h3>
         <div class="mb-5">
           <h4 class="text-sm font-bold text-slate-700 mb-2">فایل‌های PDF این کتاب:</h4>
-          ${book.pdfs.length ? book.pdfs.map(p => `
-            <a href="${p.url}" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-100 mb-2 transition">
-              <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-file-pdf text-rose-500 ml-2"></i>${p.title}</span>
-              <span class="text-[11px] text-indigo-600 font-bold">باز کردن</span>
-            </a>
-          `).join('') : '<p class="text-xs text-slate-400">هنوز فایل PDF برای این کتاب اضافه نشده است.</p>'}
+          ${!perms.pdfs
+            ? '<p class="text-xs text-rose-600 font-bold">دسترسی مشاهده PDF برای این حساب غیرفعال است.</p>'
+            : book.pdfs.length
+              ? book.pdfs.map(p => `
+                <a href="${p.url}" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-100 mb-2 transition">
+                  <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-file-pdf text-rose-500 ml-2"></i>${p.title}</span>
+                  <span class="text-[11px] text-sky-600 font-bold">باز کردن</span>
+                </a>
+              `).join('')
+              : '<p class="text-xs text-slate-400">هنوز فایل PDF برای این کتاب اضافه نشده است.</p>'
+          }
         </div>
         <div>
           <h4 class="text-sm font-bold text-slate-700 mb-2">آزمون‌های این کتاب:</h4>
           ${bookExams.length ? bookExams.map(ex => `
-            <div class="flex items-center justify-between p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 mb-2">
+            <div class="flex items-center justify-between p-3 rounded-xl bg-sky-50/70 border border-sky-100 mb-2">
               <div>
-                <p class="text-xs font-bold text-indigo-900">${ex.title}</p>
-                <p class="text-[10px] text-indigo-600">${ex.mode === 'auto' ? 'تصحیح اتوماتیک' : 'تصحیح دستی توسط مالک'}</p>
+                <p class="text-xs font-bold text-sky-950">${ex.title}</p>
+                <p class="text-[10px] text-sky-700">${ex.mode === 'auto' ? 'تصحیح اتوماتیک' : 'تصحیح دستی'}</p>
               </div>
-              <button onclick="closeBookModal(); switchSection('exams'); startExam('${ex.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">شروع آزمون</button>
+              <button onclick="closeBookModal(); switchSection('exams'); startExam('${ex.id}')" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-bold">شروع آزمون</button>
             </div>
           `).join('') : '<p class="text-xs text-slate-400">هنوز آزمونی برای این کتاب ثبت نشده است.</p>'}
         </div>
@@ -609,7 +594,6 @@
       document.getElementById('bookDetailModal').classList.add('hidden');
     }
 
-    // ================== سیستم یکپارچه آزمون و کارنامه ==================
     function switchExamTab(tab) {
       ['list', 'taking', 'results'].forEach(t => {
         document.getElementById('examTabContent-' + t).classList.add('hidden');
@@ -619,11 +603,11 @@
       const listBtn = document.getElementById('exam-tab-list');
       const resBtn = document.getElementById('exam-tab-results');
       if (tab === 'results') {
-        resBtn.className = 'px-5 py-2.5 rounded-2xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition';
+        resBtn.className = 'px-5 py-2.5 rounded-2xl text-sm font-bold bg-sky-600 text-white shadow-sm transition';
         listBtn.className = 'px-5 py-2.5 rounded-2xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
         renderResults();
       } else {
-        listBtn.className = 'px-5 py-2.5 rounded-2xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition';
+        listBtn.className = 'px-5 py-2.5 rounded-2xl text-sm font-bold bg-sky-600 text-white shadow-sm transition';
         resBtn.className = 'px-5 py-2.5 rounded-2xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
       }
     }
@@ -637,16 +621,16 @@
       box.innerHTML = state.exams.map(ex => {
         const book = state.books.find(b => b.id === ex.bookId);
         return `
-          <div class="p-5 rounded-2xl border border-indigo-100 bg-gradient-to-br from-white to-indigo-50/40 flex flex-col justify-between gap-4">
+          <div class="p-5 rounded-2xl border border-sky-100 bg-gradient-to-br from-white to-sky-50/50 flex flex-col justify-between gap-4">
             <div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">${book ? book.title : 'عمومی'}</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-700">${book ? book.title : 'عمومی'}</span>
               <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${ex.mode === 'auto' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'} mr-1">
                 ${ex.mode === 'auto' ? 'تصحیح اتوماتیک' : 'تصحیح دستی'}
               </span>
               <h3 class="font-black text-slate-800 text-lg mt-3">${ex.title}</h3>
               <p class="text-xs text-slate-500 mt-1">تعداد سوالات: ${ex.questions.length}</p>
             </div>
-            <button onclick="startExam('${ex.id}')" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">
+            <button onclick="startExam('${ex.id}')" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold hover:bg-sky-700 transition">
               شرکت در آزمون
             </button>
           </div>
@@ -660,8 +644,9 @@
         openAuthModal('login');
         return;
       }
-      if (!state.currentUser.hasAccess && !state.currentUser.isOwner) {
-        alert('دسترسی شما برای شرکت در آزمون‌ها توسط مالک سایت محدود شده است.');
+      const perms = getUserPerms(state.currentUser);
+      if (!perms.exams) {
+        alert('دسترسی شرکت در آزمون برای این حساب غیرفعال است.');
         return;
       }
       currentExam = state.exams.find(e => e.id === examId);
@@ -682,18 +667,18 @@
               ${q.type === 'mcq' ? `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   ${q.options.map((opt, oIdx) => `
-                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-indigo-400 text-sm">
-                      <input type="radio" name="q_${idx}" value="${oIdx}" required class="accent-indigo-600">
+                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-sky-400 text-sm">
+                      <input type="radio" name="q_${idx}" value="${oIdx}" required class="accent-sky-600">
                       <span>${opt}</span>
                     </label>
                   `).join('')}
                 </div>
               ` : `
-                <textarea name="q_${idx}" rows="3" required placeholder="پاسخ تشریحی خود را اینجا بنویسید..." class="w-full p-3 rounded-xl border border-slate-200 outline-none focus:border-indigo-500 text-sm"></textarea>
+                <textarea name="q_${idx}" rows="3" required placeholder="پاسخ تشریحی خود را اینجا بنویسید..." class="w-full p-3 rounded-xl border border-slate-200 outline-none focus:border-sky-500 text-sm"></textarea>
               `}
             </div>
           `).join('')}
-          <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 shadow-lg transition">
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 shadow transition">
             ثبت نهایی پاسخ‌ها و مشاهده کارنامه
           </button>
         </form>
@@ -707,7 +692,7 @@
       const answers = currentExam.questions.map((_, idx) => formData.get('q_' + idx));
 
       let score = null;
-      let gradeText = 'در انتظار تصحیح مالک';
+      let gradeText = 'در انتظار تصحیح';
       let status = 'pending';
 
       if (currentExam.mode === 'auto') {
@@ -721,8 +706,8 @@
         });
         score = autoTotal ? Math.round((correctCount / autoTotal) * 20) : 20;
         status = 'graded';
-        if (score >= 18) gradeText = 'خیلی خوب 🌟';
-        else if (score >= 14) gradeText = 'خوب 👍';
+        if (score >= 18) gradeText = 'خیلی خوب';
+        else if (score >= 14) gradeText = 'خوب';
         else if (score >= 10) gradeText = 'قابل قبول';
         else gradeText = 'نیاز به تلاش بیشتر';
       }
@@ -740,7 +725,6 @@
         date: new Date().toLocaleString('fa-IR')
       });
       saveState();
-      // انتقال خودکار به تب کناری (کارنامه و نتایج من)
       switchExamTab('results');
     }
 
@@ -764,11 +748,9 @@
                 <h4 class="font-black text-slate-800">${sub.examTitle}</h4>
                 <p class="text-[11px] text-slate-500">${sub.date}</p>
               </div>
-              <div class="text-left">
-                <span class="px-3 py-1 rounded-full text-xs font-bold ${sub.status === 'graded' ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">
-                  ${sub.score !== null ? `نمره: ${sub.score} از 20 — ${sub.gradeText}` : sub.gradeText}
-                </span>
-              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${sub.status === 'graded' ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">
+                ${sub.score !== null ? `نمره: ${sub.score} از 20 — ${sub.gradeText}` : sub.gradeText}
+              </span>
             </div>
             ${exam ? `
               <div class="space-y-2 mt-3 pt-3 border-t border-slate-200/70 text-xs">
@@ -800,19 +782,19 @@
       }).join('');
     }
 
-    // ================== بخش مالک اصلی سایت ==================
     function switchOwnerTab(tab) {
-      ['users', 'createExam', 'grading', 'addPdf'].forEach(t => {
+      ['users', 'createExam', 'grading', 'addPdf', 'goftino'].forEach(t => {
         document.getElementById('ownerTab-' + t).classList.add('hidden');
         document.getElementById('owner-tab-' + t).className = 'px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700';
       });
-      document.getElementById('ownerTab-' + tab).classList.remove('hidden');
+      document.getElementById('ownerTab-' + t).classList.remove('hidden');
       document.getElementById('owner-tab-' + tab).className = 'px-4 py-2 rounded-xl text-sm font-bold bg-amber-500 text-white';
 
       if (tab === 'users') renderOwnerUsers();
       if (tab === 'createExam') renderOwnerCreateExam();
       if (tab === 'grading') renderOwnerGrading();
       if (tab === 'addPdf') renderOwnerAddPdf();
+      if (tab === 'goftino') renderOwnerGoftino();
     }
 
     function renderOwnerUsers() {
@@ -823,41 +805,50 @@
             <thead>
               <tr class="bg-slate-100 text-slate-600">
                 <th class="p-3 rounded-r-xl">نام کامل</th>
+                <th class="p-3">شماره موبایل</th>
                 <th class="p-3">نام کاربری</th>
                 <th class="p-3">تاریخ ثبت‌نام</th>
-                <th class="p-3">نقش</th>
-                <th class="p-3 rounded-l-xl">دسترسی به آزمون‌ها</th>
+                <th class="p-3 rounded-l-xl">دسترسی‌ها</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              ${state.users.map(u => `
-                <tr>
-                  <td class="p-3 font-bold">${u.fullName}</td>
-                  <td class="p-3 text-slate-500">${u.username}</td>
-                  <td class="p-3 text-slate-500">${u.registeredAt}</td>
-                  <td class="p-3">${u.isOwner ? '<span class="text-amber-600 font-bold">مالک اصلی</span>' : 'دانش‌آموز'}</td>
-                  <td class="p-3">
-                    ${u.isOwner ? '<span class="text-xs text-slate-400">همیشه فعال</span>' : `
-                      <button onclick="toggleUserAccess('${u.id}')" class="px-3 py-1 rounded-lg text-xs font-bold ${u.hasAccess ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
-                        ${u.hasAccess ? 'دسترسی دارد (قطع)' : 'مسدود (دادن دسترسی)'}
-                      </button>
-                    `}
-                  </td>
-                </tr>
-              `).join('')}
+              ${state.users.map(u => {
+                const p = getUserPerms(u);
+                return `
+                  <tr>
+                    <td class="p-3 font-bold">${u.fullName}</td>
+                    <td class="p-3 text-slate-600" dir="ltr">${u.phone || '-'}</td>
+                    <td class="p-3 text-slate-500">${u.username}</td>
+                    <td class="p-3 text-slate-500">${u.registeredAt}</td>
+                    <td class="p-3">
+                      ${u.isOwner ? '<span class="text-xs text-amber-700 font-bold">همه دسترسی‌ها فعال</span>' : `
+                        <div class="flex flex-wrap gap-1.5">
+                          <button onclick="togglePerm('${u.id}','exams')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${p.exams ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">آزمون</button>
+                          <button onclick="togglePerm('${u.id}','pdfs')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${p.pdfs ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">PDF</button>
+                          <button onclick="togglePerm('${u.id}','manage')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${p.manage ? 'bg-amber-200 text-amber-900' : 'bg-slate-100 text-slate-500'}">مدیریت و تصحیح</button>
+                        </div>
+                      `}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
             </tbody>
           </table>
         </div>
       `;
     }
 
-    function toggleUserAccess(userId) {
+    function togglePerm(userId, key) {
       const u = state.users.find(x => x.id === userId);
-      if (u && !u.isOwner) {
-        u.hasAccess = !u.hasAccess;
-        saveState();
-        renderOwnerUsers();
+      if (!u || u.isOwner) return;
+      u.permissions = getUserPerms(u);
+      u.permissions[key] = !u.permissions[key];
+      if (state.currentUser && state.currentUser.id === u.id) {
+        state.currentUser = u;
       }
+      saveState();
+      renderOwnerUsers();
+      renderUserArea();
     }
 
     function renderOwnerCreateExam() {
@@ -897,7 +888,7 @@
             <label class="block text-xs font-bold text-slate-600 mb-1">شماره گزینه صحیح (برای آزمون تستی: ۱ تا ۴)</label>
             <input id="newExCorrect" type="number" min="1" max="4" value="1" class="w-28 p-2 rounded-xl border border-slate-200 text-sm">
           </div>
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">ثبت آزمون</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-sky-600 text-white font-bold text-sm">ثبت آزمون</button>
         </form>
       `;
     }
@@ -943,13 +934,13 @@
       }
       box.innerHTML = pending.map(sub => `
         <div class="p-4 rounded-2xl border border-amber-200 bg-amber-50/40 mb-3">
-          <p class="font-bold text-sm">${sub.examTitle} — <span class="text-indigo-700">${sub.userName}</span></p>
+          <p class="font-bold text-sm">${sub.examTitle} — <span class="text-sky-700">${sub.userName}</span></p>
           <p class="text-xs text-slate-600 my-2">پاسخ دانش‌آموز: ${sub.answers.join(' | ')}</p>
           <div class="flex flex-wrap gap-2 items-center">
             <input id="gradeScore-${sub.id}" type="number" min="0" max="20" placeholder="نمره از 20" class="w-28 p-2 rounded-xl border text-xs">
             <select id="gradeText-${sub.id}" class="p-2 rounded-xl border text-xs">
-              <option value="خیلی خوب 🌟">خیلی خوب</option>
-              <option value="خوب 👍">خوب</option>
+              <option value="خیلی خوب">خیلی خوب</option>
+              <option value="خوب">خوب</option>
               <option value="قابل قبول">قابل قبول</option>
               <option value="نیاز به تلاش بیشتر">نیاز به تلاش بیشتر</option>
             </select>
@@ -961,14 +952,12 @@
 
     function saveManualGrade(subId) {
       const sub = state.submissions.find(s => s.id === subId);
-      const score = Number(document.getElementById('gradeScore-' + subId).value);
-      const text = document.getElementById('gradeText-' + subId).value;
-      sub.score = score;
-      sub.gradeText = text;
+      sub.score = Number(document.getElementById('gradeScore-' + subId).value);
+      sub.gradeText = document.getElementById('gradeText-' + subId).value;
       sub.status = 'graded';
       saveState();
       renderOwnerGrading();
-      alert('نمره ثبت شد و در کارنامه دانش‌آموز نمایش داده می‌شود.');
+      alert('نمره ثبت شد و در کارنامه نمایش داده می‌شود.');
     }
 
     function renderOwnerAddPdf() {
@@ -989,7 +978,7 @@
             <label class="block text-xs font-bold text-slate-600 mb-1">لینک مستقیم PDF</label>
             <input id="pdfUrl" required type="url" placeholder="https://..." class="w-full p-2.5 rounded-xl border border-slate-200 text-sm">
           </div>
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">افزودن PDF به کتاب</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-sky-600 text-white font-bold text-sm">افزودن PDF به کتاب</button>
         </form>
       `;
     }
@@ -1007,36 +996,37 @@
       e.target.reset();
     }
 
-    // ================== چت پشتیبانی شناور ==================
-    function toggleChat() {
-      document.getElementById('chatBox').classList.toggle('hidden');
-    }
-
-    function renderChat() {
-      const box = document.getElementById('chatMessages');
-      const items = state.chat.map(m => `
-        <div class="bg-indigo-600 text-white p-2.5 rounded-2xl rounded-tl-none mr-8 shadow-sm">
-          ${m.text}
-        </div>
-      `).join('');
+    function renderOwnerGoftino() {
+      const box = document.getElementById('ownerTab-goftino');
       box.innerHTML = `
-        <div class="bg-white p-2.5 rounded-2xl rounded-tr-none shadow-sm text-slate-700 border border-slate-100">
-          سلام! سوالی درباره کتاب‌ها یا آزمون‌های پایه هفتم داری؟ همینجا پیام بده.
-        </div>
-        ${items}
+        <form onsubmit="saveGoftino(event)" class="space-y-4 max-w-2xl">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">کد اسکریپت گفتینو</label>
+            <textarea id="goftinoCodeInput" rows="7" dir="ltr" placeholder="<script>...</script>" class="w-full p-3 rounded-xl border border-slate-200 font-mono text-xs outline-none focus:border-sky-500">${state.goftinoCode || ''}</textarea>
+            <p class="text-[11px] text-slate-500 mt-1">کد دریافتی از پنل گفتینو را اینجا قرار دهید و ذخیره کنید.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-600 text-white font-bold text-sm hover:bg-sky-700 transition">ذخیره و فعال‌سازی گفتینو</button>
+            <button type="button" onclick="clearGoftino()" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm hover:bg-rose-100 transition">پاک کردن کد</button>
+          </div>
+        </form>
       `;
-      box.scrollTop = box.scrollHeight;
     }
 
-    function sendChatMessage(e) {
+    function saveGoftino(e) {
       e.preventDefault();
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
-      if (!text) return;
-      state.chat.push({ text, time: Date.now() });
+      state.goftinoCode = document.getElementById('goftinoCodeInput').value.trim();
       saveState();
-      input.value = '';
-      renderChat();
+      applyGoftinoCode();
+      alert('کد گفتینو ذخیره شد.');
+    }
+
+    function clearGoftino() {
+      state.goftinoCode = '';
+      saveState();
+      applyGoftinoCode();
+      renderOwnerGoftino();
+      alert('کد گفتینو پاک شد.');
     }
 
     init();
