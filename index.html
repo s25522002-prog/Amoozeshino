@@ -10,9 +10,23 @@
   <style>
     * { font-family: 'Vazirmatn', sans-serif; box-sizing: border-box; }
     body {
-      background: linear-gradient(135deg, #fff7ed 0%, #eff6ff 50%, #fdf4ff 100%);
+      background: #f4f5f7;
       min-height: 100vh;
       overflow-x: hidden;
+    }
+    .classic-panel { background:#fff; border:1px solid #e5e7eb; box-shadow:0 8px 24px rgba(15,23,42,.055); }
+    .nav-btn { border:1px solid transparent; }
+    .book-scene { height:250px; perspective:1100px; }
+    .book-card { border-radius:16px; transform:rotateY(-5deg) rotateX(2deg); box-shadow:8px 10px 0 #d1d5db, 12px 14px 24px rgba(15,23,42,.13); transition:transform .25s,box-shadow .25s; }
+    .book-card:hover { transform:rotateY(0) rotateX(0) translateY(-4px); box-shadow:5px 7px 0 #d1d5db, 10px 14px 24px rgba(15,23,42,.15); }
+    .book-face { border-radius:16px; }
+    @media(max-width:767px) {
+      #mainNav { display:none; width:100%; flex-direction:column; align-items:stretch; }
+      #mainNav.mobile-open { display:flex; }
+      #mainNav .nav-btn { width:100%; text-align:right; }
+      #userArea { width:100%; justify-content:flex-start; }
+      #supportWidget { right:12px !important; left:auto !important; bottom:12px !important; }
+      #supportBox { width:min(92vw,360px) !important; }
     }
 
     @keyframes float {
@@ -73,7 +87,7 @@
   <!-- مودال خوش‌آمدگویی و تعهد ضدتقلب -->
   <div id="welcomeModal" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl border-2 border-sky-100 fade-in text-center">
-      <div class="w-16 h-16 bg-gradient-to-tr from-sky-500 to-teal-400 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl shadow-md animate-float">
+      <div class="w-16 h-16 bg-slate-800 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl shadow-md animate-float">
         <i class="fa-solid fa-graduation-cap"></i>
       </div>
       <h2 class="text-2xl font-extrabold text-slate-800 mb-3">به آموزشینو (پایه هفتم) خوش آمدید!</h2>
@@ -92,25 +106,23 @@
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-orange-400 text-white flex items-center justify-center text-xl shadow-sm">
+        <div class="w-11 h-11 rounded-2xl bg-slate-800 text-white flex items-center justify-center text-xl shadow-sm">
           <i class="fa-solid fa-book-open-reader"></i>
         </div>
         <div>
-          <h1 class="text-xl font-black bg-gradient-to-l from-sky-600 to-teal-600 bg-clip-text text-transparent">آموزشینو</h1>
+          <h1 class="text-xl font-black text-slate-800">آموزشینو</h1>
           <p class="text-[11px] font-semibold text-slate-500">پلتفرم پایه هفتم</p>
         </div>
       </div>
 
+      <button id="menuToggle" onclick="toggleMainMenu()" class="md:hidden px-3 py-2 rounded-xl border border-slate-300 text-slate-700" aria-label="باز کردن منو"><i class="fa-solid fa-bars"></i></button>
       <!-- ناوبری -->
-      <nav class="flex flex-wrap items-center gap-2 text-sm font-bold">
+      <nav id="mainNav" class="flex flex-wrap items-center gap-2 text-sm font-bold">
         <button onclick="switchSection('books')" id="nav-books" class="nav-btn px-4 py-2 rounded-xl bg-sky-600 text-white shadow-sm transition">
           <i class="fa-solid fa-books ml-1"></i> کتاب‌ها
         </button>
         <button onclick="switchSection('exams')" id="nav-exams" class="nav-btn px-4 py-2 rounded-xl text-slate-600 hover:bg-sky-50 transition">
           <i class="fa-solid fa-file-signature ml-1"></i> آزمون و کارنامه
-        </button>
-        <button onclick="switchSection('rules')" id="nav-rules" class="nav-btn px-4 py-2 rounded-xl text-slate-600 hover:bg-sky-50 transition">
-          <i class="fa-solid fa-scale-balanced ml-1"></i> قوانین
         </button>
         <button onclick="switchSection('owner')" id="nav-owner" class="hidden nav-btn px-4 py-2 rounded-xl bg-amber-100 text-amber-800 hover:bg-amber-200 transition">
           <i class="fa-solid fa-crown ml-1"></i> مدیریت کاربران و محتوا
@@ -130,7 +142,7 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h2 class="text-2xl font-black text-slate-800">کتاب‌های درسی پایه هفتم</h2>
-          <p class="text-sm text-slate-500 mt-1">روی «پشت جلد» بزنید تا خلاصه کتاب را ببینید یا وارد PDFها و آزمون‌هایش شوید.</p>
+          <p class="text-sm text-slate-500 mt-1">کتاب‌های درسی و منابع آموزشی پایه هفتم</p>
         </div>
         <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-2xl shadow-sm border border-sky-100">
           <i class="fa-solid fa-magnifying-glass text-sky-400"></i>
@@ -163,26 +175,6 @@
       </div>
     </section>
 
-    <!-- بخش قوانین -->
-    <section id="section-rules" class="hidden fade-in">
-      <div class="max-w-3xl mx-auto bg-white rounded-3xl p-6 md:p-9 shadow-sm border border-sky-100">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl">
-            <i class="fa-solid fa-shield-halved"></i>
-          </div>
-          <h2 class="text-2xl font-black text-slate-800">قوانین سایت</h2>
-        </div>
-        <div class="bg-amber-50 border-r-4 border-amber-400 p-4 rounded-2xl text-amber-950 font-bold text-base leading-8 mb-5">
-          سایت ما برای هیچ گونه تقلب طراحی نشده است و برای یادگیری بهتر دانش آموزان است.
-        </div>
-        <ul class="space-y-3 text-slate-600 text-sm leading-7 list-disc pr-5">
-          <li>محتوا و آزمون‌ها صرفاً برای تمرین و یادگیری درس‌های <strong>پایه هفتم</strong> در نظر گرفته شده‌اند.</li>
-          <li>در زمان ثبت‌نام، وارد کردن شماره تماس الزامی است تا حساب کاربری به‌درستی ثبت شود.</li>
-          <li>سطح دسترسی هر حساب به آزمون‌ها، فایل‌ها و مدیریت توسط حساب مالک قابل تنظیم است.</li>
-        </ul>
-      </div>
-    </section>
-
     <!-- بخش مدیریت کاربران و محتوا -->
     <section id="section-owner" class="hidden fade-in">
       <div class="bg-white rounded-3xl p-5 md:p-8 shadow-sm border border-amber-200">
@@ -191,14 +183,16 @@
             <h2 class="text-2xl font-black text-slate-800 flex items-center gap-2">
               <i class="fa-solid fa-crown text-amber-500"></i> مدیریت سایت
             </h2>
-            <p class="text-sm text-slate-500 mt-1">مدیریت اطلاعات ثبت‌نامی، دسترسی کامل کاربران، آزمون‌ها، PDFها و گفتینو.</p>
+            <p class="text-sm text-slate-500 mt-1">مدیریت اطلاعات ثبت‌نامی، دسترسی کامل کاربران، آزمون‌ها و PDFها.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="switchOwnerTab('users')" id="owner-tab-users" class="px-4 py-2 rounded-xl text-sm font-bold bg-amber-500 text-white">کاربران و دسترسی‌ها</button>
             <button onclick="switchOwnerTab('createExam')" id="owner-tab-createExam" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">ساخت آزمون جدید</button>
             <button onclick="switchOwnerTab('grading')" id="owner-tab-grading" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">تصحیح دستی آزمون‌ها</button>
-            <button onclick="switchOwnerTab('addPdf')" id="owner-tab-addPdf" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">افزودن PDF به کتاب</button>
-            <button onclick="switchOwnerTab('goftino')" id="owner-tab-goftino" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">گفتینو</button>
+            <button onclick="switchOwnerTab('addPdf')" id="owner-tab-addPdf" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">افزودن فایل</button>
+            <button onclick="switchOwnerTab('content')" id="owner-tab-content" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">حذف محتوا</button>
+            <button onclick="switchOwnerTab('support')" id="owner-tab-support" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">مدیریت پشتیبانی</button>
+            <button onclick="switchOwnerTab('settings')" id="owner-tab-settings" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">تنظیمات و پشتیبان‌گیری</button>
           </div>
         </div>
 
@@ -206,7 +200,9 @@
         <div id="ownerTab-createExam" class="hidden"></div>
         <div id="ownerTab-grading" class="hidden"></div>
         <div id="ownerTab-addPdf" class="hidden"></div>
-        <div id="ownerTab-goftino" class="hidden"></div>
+        <div id="ownerTab-content" class="hidden"></div>
+        <div id="ownerTab-support" class="hidden"></div>
+        <div id="ownerTab-settings" class="hidden"></div>
       </div>
     </section>
 
@@ -231,7 +227,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">شماره موبایل</label>
-            <input id="authPhone" type="tel" pattern="09[0-9]{9}" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-sky-500 text-sm" placeholder="مثلاً: 09123456789">
+            <input id="authPhone" type="tel" inputmode="numeric" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-sky-500 text-sm" placeholder="مثلاً: 09123456789">
             <p class="text-[11px] text-slate-400 mt-1">برای ثبت حساب و ارتباط با پشتیبانی شماره موبایل لازم است.</p>
           </div>
         </div>
@@ -258,11 +254,34 @@
     </div>
   </div>
 
-  <!-- محل تزریق کد گفتینو -->
-  <div id="goftinoSlot"></div>
+  <!-- پشتیبانی داخلی آموزشینو؛ بدون سرویس گفتینو -->
+  <div id="supportWidget" class="fixed bottom-5 right-5 z-40">
+    <div id="supportQuickNotice" class="hidden mb-2 max-w-64 rounded-xl bg-white border border-slate-200 shadow-lg p-3 text-xs text-slate-700 leading-5"></div>
+    <div id="supportBox" class="hidden mb-3 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-800 text-white p-4 flex items-center justify-between">
+        <div><p class="font-bold text-sm">پشتیبانی آموزشینو</p><p id="supportStatus" class="text-[10px] text-slate-300">در حال بررسی وضعیت...</p></div>
+        <button onclick="toggleSupport()" aria-label="بستن پشتیبانی"><i class="fa-solid fa-chevron-down"></i></button>
+      </div>
+      <div id="supportNotice" class="px-3 py-2 bg-amber-50 text-amber-900 text-[11px] leading-5 border-b border-amber-100"></div>
+      <div id="supportMessages" class="h-64 overflow-y-auto p-3 space-y-2 bg-slate-50 text-xs"></div>
+      <form id="supportForm" onsubmit="sendSupportMessage(event)" class="p-2.5 border-t border-slate-100 flex gap-2 bg-white">
+        <input id="supportInput" type="text" required placeholder="پیام خود را بنویسید..." class="min-w-0 flex-1 text-xs px-3 py-2 rounded-xl bg-slate-100 outline-none">
+        <button class="w-9 h-9 rounded-xl bg-slate-800 text-white flex items-center justify-center"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+      </form>
+    </div>
+    <button onclick="toggleSupport()" class="px-4 h-12 rounded-full bg-slate-800 text-white shadow-xl flex items-center gap-2 text-sm font-bold">
+      <i class="fa-solid fa-headset"></i> پشتیبانی
+    </button>
+  </div>
+  <div id="siteFooter" class="max-w-7xl mx-auto px-4 pb-10 pt-8 mt-10 border-t border-slate-200">
+    <div class="classic-panel rounded-2xl p-5">
+      <h3 class="font-black text-slate-800 mb-2">قوانین آموزشینو</h3>
+      <p class="text-xs text-slate-600 leading-7">این سایت برای یادگیری و تمرین درس‌های پایه هفتم است. از منابع و آزمون‌ها با رعایت حقوق دیگران استفاده کنید.</p>
+    </div>
+  </div>
 
   <script>
-    const STORAGE_KEY = 'amoozeshino_v4_data';
+    const STORAGE_KEY = 'amoozeshino_v3_data';
 
     const DEFAULT_BOOKS = [
       { id: 'math', title: 'ریاضی هفتم', color: 'from-sky-500 to-blue-600', icon: 'fa-square-root-variable', desc: 'راهبردهای حل مسئله، اعداد صحیح، جبر و معادله، هندسه و آمار.', pdfs: [{ title: 'نمونه سوال نوبت اول ریاضی', url: '#' }] },
@@ -310,7 +329,13 @@
         books: DEFAULT_BOOKS,
         exams: DEFAULT_EXAMS,
         submissions: [],
-        goftinoCode: ''
+        chat: [],
+        supportMessages: [],
+        supportOpen: true,
+        supportGreeting: 'سلام! برای راهنمایی، پیام خود را در پشتیبانی ثبت کنید.',
+        siteEnabled: true,
+        broadcast: '',
+        roles: {}
       };
     }
 
@@ -319,33 +344,19 @@
     }
 
     let state = loadState();
+    state.supportMessages = state.supportMessages || state.chat || [];
+    state.supportOpen = state.supportOpen !== false;
+    state.supportGreeting = state.supportGreeting || 'سلام! برای راهنمایی، پیام خود را در پشتیبانی ثبت کنید.';
+    state.siteEnabled = state.siteEnabled !== false;
+    state.broadcast = state.broadcast || '';
+    state.roles = state.roles || {};
     let authMode = 'login';
     let currentExam = null;
 
     function getUserPerms(user) {
-      if (!user) return { exams: false, pdfs: false, manage: false };
-      if (user.isOwner) return { exams: true, pdfs: true, manage: true };
-      return Object.assign({ exams: true, pdfs: true, manage: false }, user.permissions || {});
-    }
-
-    function applyGoftinoCode() {
-      const slot = document.getElementById('goftinoSlot');
-      slot.innerHTML = '';
-      const rawCode = (state.goftinoCode || '').trim();
-      if (!rawCode) return;
-
-      const wrapper = document.createElement('div');
-      wrapper.innerHTML = rawCode;
-
-      wrapper.querySelectorAll('script').forEach(oldScript => {
-        const s = document.createElement('script');
-        Array.from(oldScript.attributes).forEach(attr => s.setAttribute(attr.name, attr.value));
-        s.textContent = oldScript.textContent;
-        slot.appendChild(s);
-        oldScript.remove();
-      });
-
-      Array.from(wrapper.childNodes).forEach(node => slot.appendChild(node));
+      if (!user) return { exams: false, pdfs: false, chat: true, manage: false };
+      if (user.isOwner) return { exams: true, pdfs: true, chat: true, manage: true };
+      return Object.assign({ exams: true, pdfs: true, chat: true, manage: false }, user.permissions || {});
     }
 
     function init() {
@@ -353,15 +364,50 @@
       renderBooks();
       renderExamsList();
       renderResults();
-      applyGoftinoCode();
+      renderSupport();
+      if (!state.currentUser) {
+        document.getElementById('welcomeModal').classList.add('hidden');
+        openAuthModal(state.users.length ? 'login' : 'register');
+      } else {
+        document.getElementById('welcomeModal').classList.remove('hidden');
+      }
+      applySiteStatus();
+    }
+
+    function toggleMainMenu() {
+      document.getElementById('mainNav').classList.toggle('mobile-open');
+    }
+
+    function applySiteStatus() {
+      const locked = !state.siteEnabled && !(state.currentUser && state.currentUser.isOwner);
+      let cover = document.getElementById('siteClosedCover');
+      if (!cover) {
+        cover = document.createElement('div');
+        cover.id = 'siteClosedCover';
+        cover.className = 'fixed inset-0 z-[80] bg-slate-900/90 text-white flex items-center justify-center p-5 text-center';
+        cover.innerHTML = '<div class="max-w-md"><i class="fa-solid fa-lock text-4xl mb-4"></i><h2 class="text-2xl font-black mb-3">سایت موقتاً غیرفعال است</h2><p class="text-sm text-slate-300">مدیر سایت دسترسی عمومی را موقتاً بسته است.</p></div>';
+        document.body.appendChild(cover);
+      }
+      cover.classList.toggle('hidden', !locked);
+    }
+
+    function requireLogin() {
+      if (!state.currentUser) {
+        openAuthModal(state.users.length ? 'login' : 'register');
+        return false;
+      }
+      return true;
     }
 
     function closeWelcomeModal() {
+      if (!requireLogin()) return;
       document.getElementById('welcomeModal').classList.add('hidden');
     }
 
     function switchSection(name) {
-      ['books', 'exams', 'rules', 'owner'].forEach(s => {
+      if (!requireLogin()) return;
+      if (!state.siteEnabled && !state.currentUser.isOwner) return;
+      ['books', 'exams', 'owner'].forEach(s => {
         document.getElementById('section-' + s).classList.add('hidden');
         const btn = document.getElementById('nav-' + s);
         if (btn && s !== 'owner') {
@@ -370,6 +416,7 @@
         }
       });
       document.getElementById('section-' + name).classList.remove('hidden');
+      document.getElementById('mainNav')?.classList.remove('mobile-open');
       const activeBtn = document.getElementById('nav-' + name);
       if (activeBtn && name !== 'owner') {
         activeBtn.classList.add('bg-sky-600', 'text-white', 'shadow-sm');
@@ -384,6 +431,12 @@
       }
     }
 
+    function userRank(user) {
+      if (!user) return 'مهمان';
+      if (user.isOwner) return 'مالک اصلی';
+      return (state.roles && state.roles[user.id]) || (getUserPerms(user).manage ? 'مدیر' : 'عضو');
+    }
+
     function renderUserArea() {
       const area = document.getElementById('userArea');
       const ownerNav = document.getElementById('nav-owner');
@@ -394,8 +447,9 @@
         area.innerHTML = `
           <div class="flex items-center gap-2 bg-sky-50 px-3 py-1.5 rounded-2xl border border-sky-100">
             <span class="text-xs font-bold text-sky-900">
-              ${state.currentUser.isOwner ? '<i class="fa-solid fa-crown text-amber-500 ml-1"></i>' : '<i class="fa-solid fa-user ml-1"></i>'}
+              ${state.currentUser.isOwner ? '<i class="fa-solid fa-crown text-amber-600 ml-1"></i>' : '<i class="fa-solid fa-user ml-1"></i>'}
               ${state.currentUser.fullName || state.currentUser.username}
+              <small class="mr-1 text-[10px] text-slate-500">(${userRank(state.currentUser)})</small>
             </span>
             <button onclick="logout()" class="text-[11px] bg-white px-2 py-1 rounded-lg text-rose-600 font-bold hover:bg-rose-50 transition">خروج</button>
           </div>
@@ -407,6 +461,8 @@
           <button onclick="openAuthModal('register')" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold hover:bg-sky-700 transition shadow-sm">ثبت‌نام</button>
         `;
       }
+
+      document.getElementById('supportWidget').classList.toggle('hidden', !perms.chat);
     }
 
     function openAuthModal(mode) {
@@ -415,6 +471,7 @@
     }
 
     function closeAuthModal() {
+      if (!state.currentUser) return;
       document.getElementById('authModal').classList.add('hidden');
     }
 
@@ -441,20 +498,37 @@
       }
     }
 
+    function toEnglishDigits(value) {
+      return String(value || '').replace(/[۰-۹٠-٩]/g, digit => {
+        const fa = '۰۱۲۳۴۵۶۷۸۹';
+        const ar = '٠١٢٣٤٥٦٧٨٩';
+        const ch = digit;
+        if (fa.includes(ch)) return String(fa.indexOf(ch));
+        return String(ar.indexOf(ch));
+      });
+    }
+
     function handleAuth(e) {
       e.preventDefault();
       const username = document.getElementById('authUsername').value.trim();
-      const password = document.getElementById('authPassword').value.trim();
+      const password = document.getElementById('authPassword').value;
       const fullName = document.getElementById('authFullName').value.trim();
-      const phone = document.getElementById('authPhone').value.trim();
+      const phoneInput = document.getElementById('authPhone');
+      const phone = toEnglishDigits(phoneInput.value).replace(/[\s-]/g, '');
+      phoneInput.value = phone;
+
+      if (!username || !password) {
+        alert('نام کاربری و رمز عبور را وارد کنید.');
+        return;
+      }
 
       if (authMode === 'register') {
-        if (state.users.some(u => u.username === username)) {
+        if (state.users.some(u => String(u.username).toLowerCase() === username.toLowerCase())) {
           alert('این نام کاربری قبلاً ثبت شده است!');
           return;
         }
         if (!/^09\d{9}$/.test(phone)) {
-          alert('لطفاً شماره موبایل معتبر ۱۱ رقمی (مثل 09123456789) وارد کنید.');
+          alert('شماره موبایل باید ۱۱ رقم باشد و با 09 شروع شود؛ نمونه: 09123456789');
           return;
         }
         const isFirstUser = state.users.length === 0;
@@ -465,7 +539,7 @@
           fullName: fullName || username,
           phone,
           isOwner: isFirstUser,
-          permissions: { exams: true, pdfs: true, manage: false },
+          permissions: { exams: true, pdfs: true, chat: true, manage: false },
           registeredAt: new Date().toLocaleDateString('fa-IR')
         };
         state.users.push(newUser);
@@ -473,9 +547,11 @@
         saveState();
         closeAuthModal();
         renderUserArea();
-        alert('ثبت‌نام با موفقیت انجام شد!');
+        document.getElementById('welcomeModal').classList.add('hidden');
+        applySiteStatus();
+        alert(isFirstUser ? 'ثبت‌نام انجام شد؛ شما مالک اصلی سایت هستید.' : 'ثبت‌نام با موفقیت انجام شد!');
       } else {
-        const found = state.users.find(u => u.username === username && u.password === password);
+        const found = state.users.find(u => String(u.username).toLowerCase() === username.toLowerCase() && u.password === password);
         if (!found) {
           alert('نام کاربری یا رمز عبور اشتباه است.');
           return;
@@ -484,6 +560,8 @@
         saveState();
         closeAuthModal();
         renderUserArea();
+        document.getElementById('welcomeModal').classList.add('hidden');
+        applySiteStatus();
       }
       renderExamsList();
       renderResults();
@@ -499,59 +577,33 @@
     function renderBooks() {
       const q = (document.getElementById('bookSearch')?.value || '').trim();
       const grid = document.getElementById('booksGrid');
-      const filtered = state.books.filter(b => b.title.includes(q));
-
+      const filtered = state.books.filter(b => b.title.includes(q) && /هفتم/.test(b.title));
       grid.innerHTML = filtered.map(book => {
         const examCount = state.exams.filter(ex => ex.bookId === book.id).length;
         return `
           <div class="book-scene">
-            <div class="book-card" id="book-card-${book.id}">
-              <div class="book-face bg-gradient-to-br ${book.color} text-white p-5 flex flex-col justify-between">
-                <div class="book-spine"></div>
-                <div class="flex items-start justify-between pr-2">
-                  <span class="bg-white/20 text-[11px] font-bold px-2.5 py-1 rounded-full">پایه هفتم</span>
-                  <i class="fa-solid ${book.icon} text-3xl text-white/90"></i>
-                </div>
-                <div class="pr-2">
-                  <h3 class="text-xl font-black mb-1">${book.title}</h3>
-                  <p class="text-xs text-white/85">${book.pdfs.length} فایل PDF • ${examCount} آزمون</p>
-                </div>
-                <div class="flex gap-2 pr-2">
-                  <button onclick="flipBook('${book.id}')" class="flex-1 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold transition">
-                    <i class="fa-solid fa-rotate ml-1"></i> پشت جلد
-                  </button>
-                  <button onclick="openBookModal('${book.id}')" class="flex-1 py-2 rounded-xl bg-white text-slate-800 hover:bg-slate-100 text-xs font-bold shadow transition">
-                    مشاهده
-                  </button>
-                </div>
+            <div class="book-card h-full relative overflow-hidden bg-gradient-to-br ${book.color} text-white p-5 flex flex-col justify-between">
+              <div class="absolute right-0 top-0 bottom-0 w-3 bg-black/15"></div>
+              <div class="flex items-start justify-between pr-3">
+                <span class="bg-white/20 text-[11px] font-bold px-2.5 py-1 rounded-full">پایه هفتم</span>
+                <i class="fa-solid ${book.icon} text-3xl text-white/90"></i>
               </div>
-
-              <div class="book-face book-back bg-white border-2 border-sky-100 p-5 flex flex-col justify-between">
-                <div>
-                  <h4 class="font-black text-sky-700 text-base mb-2">${book.title}</h4>
-                  <p class="text-xs text-slate-600 leading-6">${book.desc}</p>
-                </div>
-                <div class="space-y-2">
-                  <button onclick="openBookModal('${book.id}')" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold hover:bg-sky-700 transition">
-                    ورود به PDFها و آزمون‌ها
-                  </button>
-                  <button onclick="flipBook('${book.id}')" class="w-full py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition">
-                    بازگشت به روی جلد
-                  </button>
-                </div>
+              <div class="pr-3">
+                <h3 class="text-xl font-black mb-2">${book.title}</h3>
+                <p class="text-xs text-white/90">${book.pdfs.length} فایل آموزشی • ${examCount} آزمون</p>
               </div>
+              <button onclick="openBookModal('${book.id}')" class="w-full py-2.5 rounded-xl bg-white text-slate-800 hover:bg-slate-100 text-xs font-bold shadow transition">
+                مشاهده کتاب و منابع
+              </button>
             </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function flipBook(id) {
-      document.getElementById('book-card-' + id).classList.toggle('flipped');
+          </div>`;
+      }).join('') || '<p class="text-sm text-slate-500">کتابی با این نام پیدا نشد.</p>';
     }
 
     function openBookModal(bookId) {
+      if (!requireLogin()) return;
       const book = state.books.find(b => b.id === bookId);
+      if (!book) return;
       const bookExams = state.exams.filter(ex => ex.bookId === bookId);
       const perms = getUserPerms(state.currentUser);
       const content = document.getElementById('bookModalContent');
@@ -639,6 +691,7 @@
     }
 
     function startExam(examId) {
+      if (!state.siteEnabled && !(state.currentUser && state.currentUser.isOwner)) { alert('سایت موقتاً غیرفعال است.'); return; }
       if (!state.currentUser) {
         alert('لطفاً ابتدا وارد حساب کاربری خود شوید یا ثبت‌نام کنید.');
         openAuthModal('login');
@@ -783,18 +836,20 @@
     }
 
     function switchOwnerTab(tab) {
-      ['users', 'createExam', 'grading', 'addPdf', 'goftino'].forEach(t => {
+      ['users', 'createExam', 'grading', 'addPdf', 'content', 'support', 'settings'].forEach(t => {
         document.getElementById('ownerTab-' + t).classList.add('hidden');
         document.getElementById('owner-tab-' + t).className = 'px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700';
       });
-      document.getElementById('ownerTab-' + t).classList.remove('hidden');
+      document.getElementById('ownerTab-' + tab).classList.remove('hidden');
       document.getElementById('owner-tab-' + tab).className = 'px-4 py-2 rounded-xl text-sm font-bold bg-amber-500 text-white';
 
       if (tab === 'users') renderOwnerUsers();
       if (tab === 'createExam') renderOwnerCreateExam();
       if (tab === 'grading') renderOwnerGrading();
       if (tab === 'addPdf') renderOwnerAddPdf();
-      if (tab === 'goftino') renderOwnerGoftino();
+      if (tab === 'content') renderOwnerContent();
+      if (tab === 'support') renderOwnerSupport();
+      if (tab === 'settings') renderOwnerSettings();
     }
 
     function renderOwnerUsers() {
@@ -808,7 +863,7 @@
                 <th class="p-3">شماره موبایل</th>
                 <th class="p-3">نام کاربری</th>
                 <th class="p-3">تاریخ ثبت‌نام</th>
-                <th class="p-3 rounded-l-xl">دسترسی‌ها</th>
+                <th class="p-3">رتبه</th><th class="p-3 rounded-l-xl">دسترسی‌ها / عملیات</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -820,13 +875,16 @@
                     <td class="p-3 text-slate-600" dir="ltr">${u.phone || '-'}</td>
                     <td class="p-3 text-slate-500">${u.username}</td>
                     <td class="p-3 text-slate-500">${u.registeredAt}</td>
+                    <td class="p-3">${u.isOwner ? 'مالک اصلی' : `<select onchange="setUserRank('${u.id}',this.value)" class="border rounded-lg p-1 text-xs"><option ${userRank(u)==='عضو'?'selected':''}>عضو</option><option ${userRank(u)==='پشتیبان'?'selected':''}>پشتیبان</option><option ${userRank(u)==='مدیر'?'selected':''}>مدیر</option><option ${userRank(u)==='ناظر'?'selected':''}>ناظر</option></select>`}</td>
                     <td class="p-3">
                       ${u.isOwner ? '<span class="text-xs text-amber-700 font-bold">همه دسترسی‌ها فعال</span>' : `
                         <div class="flex flex-wrap gap-1.5">
                           <button onclick="togglePerm('${u.id}','exams')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${p.exams ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">آزمون</button>
                           <button onclick="togglePerm('${u.id}','pdfs')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${p.pdfs ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">PDF</button>
+                          <button onclick="togglePerm('${u.id}','chat')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${p.chat ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">چت</button>
                           <button onclick="togglePerm('${u.id}','manage')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${p.manage ? 'bg-amber-200 text-amber-900' : 'bg-slate-100 text-slate-500'}">مدیریت و تصحیح</button>
                         </div>
+                        <button onclick="deleteUser('${u.id}')" class="mt-2 px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-bold">حذف کاربر</button>
                       `}
                     </td>
                   </tr>
@@ -836,6 +894,25 @@
           </table>
         </div>
       `;
+    }
+
+    function setUserRank(userId, rank) {
+      const u = state.users.find(x => x.id === userId);
+      if (!u || u.isOwner) return;
+      state.roles[userId] = rank;
+      saveState();
+      renderOwnerUsers();
+    }
+
+    function deleteUser(userId) {
+      const u = state.users.find(x => x.id === userId);
+      if (!u || u.isOwner || !confirm('این کاربر و سوابق حسابش حذف شود؟')) return;
+      state.users = state.users.filter(x => x.id !== userId);
+      state.submissions = state.submissions.filter(x => x.userId !== userId);
+      state.supportMessages = state.supportMessages.filter(x => x.userId !== userId);
+      delete state.roles[userId];
+      saveState();
+      renderOwnerUsers();
     }
 
     function togglePerm(userId, key) {
@@ -996,40 +1073,198 @@
       e.target.reset();
     }
 
-    function renderOwnerGoftino() {
-      const box = document.getElementById('ownerTab-goftino');
-      box.innerHTML = `
-        <form onsubmit="saveGoftino(event)" class="space-y-4 max-w-2xl">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">کد اسکریپت گفتینو</label>
-            <textarea id="goftinoCodeInput" rows="7" dir="ltr" placeholder="<script>...</script>" class="w-full p-3 rounded-xl border border-slate-200 font-mono text-xs outline-none focus:border-sky-500">${state.goftinoCode || ''}</textarea>
-            <p class="text-[11px] text-slate-500 mt-1">کد دریافتی از پنل گفتینو را اینجا قرار دهید و ذخیره کنید.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-600 text-white font-bold text-sm hover:bg-sky-700 transition">ذخیره و فعال‌سازی گفتینو</button>
-            <button type="button" onclick="clearGoftino()" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm hover:bg-rose-100 transition">پاک کردن کد</button>
-          </div>
-        </form>
-      `;
+    function toggleSupport() {
+      if (!requireLogin()) return;
+      document.getElementById('supportBox').classList.toggle('hidden');
+      renderSupport();
     }
 
-    function saveGoftino(e) {
+    function playTick() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = 1050; gain.gain.value = 0.045;
+        osc.start(); osc.stop(ctx.currentTime + 0.09);
+        osc.onended = () => ctx.close();
+      } catch(e) {}
+    }
+
+    function renderSupport() {
+      const messages = document.getElementById('supportMessages');
+      if (!messages) return;
+      const status = document.getElementById('supportStatus');
+      const notice = document.getElementById('supportNotice');
+      status.textContent = state.supportOpen ? 'پشتیبانی فعال است' : 'پشتیبانی بسته است';
+      notice.textContent = state.broadcast || state.supportGreeting;
+      const quick = document.getElementById('supportQuickNotice');
+      if (quick) quick.textContent = state.broadcast || state.supportGreeting;
+      const list = state.supportMessages.filter(m => !m.userId || m.userId === state.currentUser?.id || (state.currentUser && state.currentUser.isOwner));
+      messages.innerHTML = list.map(m => {
+        const mine = state.currentUser && m.userId === state.currentUser.id && !m.isStaff;
+        return `<div class="max-w-[90%] ${mine ? 'mr-auto bg-slate-800 text-white' : 'ml-auto bg-white text-slate-800 border border-slate-200'} p-2.5 rounded-xl shadow-sm">
+          <div class="font-bold text-[10px] mb-1">${m.sender || 'کاربر'} <span class="opacity-70">(${m.rank || 'عضو'})</span></div>
+          <div class="leading-5 whitespace-pre-wrap">${escapeHtml(m.text)}</div>
+          <div class="text-[9px] opacity-60 mt-1">${m.time || ''}</div>
+        </div>`;
+      }).join('') || '<p class="text-center text-slate-400 py-8">هنوز پیامی ثبت نشده است.</p>';
+      document.getElementById('supportForm').classList.toggle('hidden', !state.supportOpen && !(state.currentUser && state.currentUser.isOwner));
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function sendSupportMessage(e) {
       e.preventDefault();
-      state.goftinoCode = document.getElementById('goftinoCodeInput').value.trim();
-      saveState();
-      applyGoftinoCode();
-      alert('کد گفتینو ذخیره شد.');
+      if (!requireLogin()) return;
+      if (!state.supportOpen) { alert('فعلاً ساعت کاری پشتیبانی تمام شده است.'); return; }
+      const input = document.getElementById('supportInput');
+      const text = input.value.trim();
+      if (!text) return;
+      state.supportMessages.push({
+        id:'msg_'+Date.now(), userId:state.currentUser.id,
+        sender:state.currentUser.fullName || state.currentUser.username,
+        rank:userRank(state.currentUser), text,
+        time:new Date().toLocaleString('fa-IR'), isStaff:false
+      });
+      saveState(); input.value=''; renderSupport();
     }
 
-    function clearGoftino() {
-      state.goftinoCode = '';
-      saveState();
-      applyGoftinoCode();
-      renderOwnerGoftino();
-      alert('کد گفتینو پاک شد.');
+    function replySupportMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('staffReply');
+      const text = input.value.trim();
+      if (!text) return;
+      state.supportMessages.push({
+        id:'msg_'+Date.now(), userId:null,
+        sender:state.currentUser.fullName || state.currentUser.username,
+        rank:userRank(state.currentUser), text,
+        time:new Date().toLocaleString('fa-IR'), isStaff:true
+      });
+      saveState(); input.value=''; renderSupport(); renderOwnerSupport();
+      playTick();
+    }
+
+    function renderOwnerSupport() {
+      const box = document.getElementById('ownerTab-support');
+      box.innerHTML = `<div class="space-y-4">
+        <div class="flex flex-wrap gap-2 items-center">
+          <button onclick="setSupportOpen(true)" class="px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs font-bold">فعال‌کردن پشتیبانی</button>
+          <button onclick="setSupportOpen(false)" class="px-4 py-2 rounded-lg bg-rose-700 text-white text-xs font-bold">بستن پشتیبانی</button>
+          <span class="text-xs text-slate-500">${state.supportOpen?'وضعیت: فعال':'وضعیت: بسته'}</span>
+        </div>
+        <label class="block text-xs font-bold">پیام پیش‌فرض / پیام همگانی</label>
+        <textarea id="supportBroadcast" rows="3" class="w-full border rounded-xl p-3 text-sm" placeholder="پیام برای همه کاربران...">${escapeHtml(state.broadcast)}</textarea>
+        <button onclick="saveSupportBroadcast()" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold">ارسال پیام همگانی</button>
+        <label class="block text-xs font-bold">پیام خوش‌آمد پشتیبانی</label>
+        <input id="supportGreetingInput" class="w-full border rounded-xl p-3 text-sm" value="${escapeHtml(state.supportGreeting)}">
+        <button onclick="saveSupportGreeting()" class="px-4 py-2 rounded-lg bg-slate-600 text-white text-xs font-bold">ذخیره پیام پیش‌فرض</button>
+        <form onsubmit="replySupportMessage(event)" class="flex gap-2"><input id="staffReply" required class="flex-1 min-w-0 border rounded-xl p-3 text-sm" placeholder="پاسخ پشتیبان با نام و رتبه شما..."><button class="px-4 rounded-xl bg-emerald-700 text-white text-xs font-bold">ارسال پاسخ</button></form>
+        <div class="border rounded-xl p-3"><h4 class="font-bold text-sm mb-3">گفت‌وگوهای ثبت‌شده</h4><div class="space-y-2 max-h-80 overflow-y-auto">${state.supportMessages.map(m=>`<div class="p-2 bg-slate-50 rounded-lg text-xs"><b>${escapeHtml(m.sender)} (${escapeHtml(m.rank)})</b><p class="mt-1">${escapeHtml(m.text)}</p><small class="text-slate-400">${escapeHtml(m.time||'')}</small></div>`).join('') || 'پیامی وجود ندارد.'}</div></div>
+      </div>`;
+    }
+
+    function setSupportOpen(open) {
+      state.supportOpen = open;
+      if (!open) state.supportGreeting = 'فعلاً ساعت کاری پشتیبانی تمام شده است.';
+      else if (state.supportGreeting === 'فعلاً ساعت کاری پشتیبانی تمام شده است.') state.supportGreeting = 'سلام! برای راهنمایی، پیام خود را در پشتیبانی ثبت کنید.';
+      saveState(); renderSupport(); renderOwnerSupport();
+    }
+    function saveSupportBroadcast() {
+      state.broadcast = document.getElementById('supportBroadcast').value.trim();
+      saveState(); renderSupport(); alert('پیام همگانی ذخیره و برای کاربران همین مرورگر نمایش داده شد.');
+    }
+    function saveSupportGreeting() {
+      state.supportGreeting = document.getElementById('supportGreetingInput').value.trim();
+      saveState(); renderSupport(); alert('پیام پیش‌فرض ذخیره شد.');
+    }
+
+    function renderOwnerContent() {
+      const box = document.getElementById('ownerTab-content');
+      box.innerHTML = `<div class="space-y-5">
+        <h3 class="font-black">مدیریت و حذف محتوا</h3>
+        <div class="border rounded-xl p-3"><b class="text-sm">آزمون‌ها</b>${state.exams.map(ex=>`<div class="flex justify-between gap-2 items-center border-t py-2 text-xs"><span>${escapeHtml(ex.title)}</span><button onclick="deleteExam('${ex.id}')" class="text-rose-700 font-bold">حذف آزمون</button></div>`).join('') || '<p class="text-xs text-slate-400">آزمونی نیست.</p>'}</div>
+        <div class="border rounded-xl p-3"><b class="text-sm">فایل‌ها و منابع کتاب‌ها</b>${state.books.map(book=>`<div class="border-t py-2"><b class="text-xs">${escapeHtml(book.title)}</b>${book.pdfs.map((f,i)=>`<div class="flex justify-between gap-2 py-1 text-xs"><span>${escapeHtml(f.title)}</span><button onclick="deletePdf('${book.id}',${i})" class="text-rose-700 font-bold">حذف</button></div>`).join('') || '<p class="text-[11px] text-slate-400">فایلی ندارد.</p>'}</div>`).join('')}</div>
+        <div class="border rounded-xl p-3"><b class="text-sm">کتاب‌ها</b>${state.books.map(book=>`<div class="flex justify-between gap-2 items-center border-t py-2 text-xs"><span>${escapeHtml(book.title)}</span><button onclick="deleteBook('${book.id}')" class="text-rose-700 font-bold">حذف کتاب</button></div>`).join('')}</div>
+      </div>`;
+    }
+    function deleteExam(id) {
+      if (!confirm('آزمون و پاسخ‌های ثبت‌شده آن حذف شود؟')) return;
+      state.exams=state.exams.filter(x=>x.id!==id); state.submissions=state.submissions.filter(x=>x.examId!==id);
+      saveState(); renderOwnerContent(); renderExamsList(); renderBooks();
+    }
+    function deletePdf(bookId,index) {
+      const b=state.books.find(x=>x.id===bookId); if(!b || !confirm('این فایل حذف شود؟')) return;
+      b.pdfs.splice(index,1); saveState(); renderOwnerContent(); renderBooks();
+    }
+    function deleteBook(id) {
+      if(!confirm('کتاب و آزمون‌های مرتبط با آن حذف شوند؟')) return;
+      state.books=state.books.filter(x=>x.id!==id);
+      const removed=state.exams.filter(x=>x.bookId===id).map(x=>x.id);
+      state.exams=state.exams.filter(x=>x.bookId!==id);
+      state.submissions=state.submissions.filter(x=>!removed.includes(x.examId));
+      saveState(); renderOwnerContent(); renderBooks(); renderExamsList();
+    }
+
+    function renderOwnerSettings() {
+      const box=document.getElementById('ownerTab-settings');
+      box.innerHTML=`<div class="space-y-4 max-w-2xl">
+        <div class="p-4 border rounded-xl flex flex-wrap items-center justify-between gap-3"><div><b class="text-sm">وضعیت سایت</b><p class="text-xs text-slate-500 mt-1">با غیرفعال‌کردن، نمایش سایت برای کاربران عادی بسته می‌شود.</p></div><button onclick="toggleSiteStatus()" class="px-4 py-2 rounded-lg ${state.siteEnabled?'bg-rose-700':'bg-emerald-700'} text-white text-xs font-bold">${state.siteEnabled?'غیرفعال‌کردن سایت':'فعال‌کردن سایت'}</button></div>
+        <div class="p-4 border rounded-xl"><b class="text-sm">پشتیبان‌گیری و بازیابی اطلاعات</b><p class="text-xs text-slate-500 my-2">یک فایل JSON از حساب‌ها، محتوا، آزمون‌ها، نمره‌ها و تنظیمات بگیرید. فایل را در جای امن نگه دارید.</p><div class="flex flex-wrap gap-2"><button onclick="exportBackup()" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold">دریافت فایل پشتیبان</button><label class="px-4 py-2 rounded-lg bg-sky-700 text-white text-xs font-bold cursor-pointer">واردکردن فایل پشتیبان<input type="file" accept=".json,application/json" onchange="importBackup(event)" class="hidden"></label></div></div>
+      </div>`;
+    }
+    function toggleSiteStatus() {
+      state.siteEnabled=!state.siteEnabled; saveState(); applySiteStatus(); renderOwnerSettings();
+    }
+    function exportBackup() {
+      const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob); const a=document.createElement('a');
+      a.href=url; a.download='amoozeshino-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+      URL.revokeObjectURL(url);
+    }
+    function importBackup(e) {
+      const file=e.target.files[0]; if(!file) return;
+      const reader=new FileReader();
+      reader.onload=()=>{
+        try {
+          const data=JSON.parse(reader.result);
+          if(!data || !Array.isArray(data.users) || !Array.isArray(data.books) || !Array.isArray(data.exams)) throw new Error('invalid');
+          if(!confirm('اطلاعات فعلی با اطلاعات فایل جایگزین شود؟')) return;
+          state=Object.assign(state,data); state.currentUser=state.users.find(u=>u.id===data.currentUser?.id)||null;
+          saveState(); location.reload();
+        } catch(err) { alert('فایل پشتیبان معتبر نیست یا قابل خواندن نیست.'); }
+      };
+      reader.readAsText(file);
     }
 
     init();
+    let lastSupportCount = state.supportMessages.length;
+    let quickNoticeShown = false;
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100 && !quickNoticeShown && state.currentUser) {
+        const quick = document.getElementById('supportQuickNotice');
+        if (quick) {
+          quick.classList.remove('hidden'); quickNoticeShown = true;
+          setTimeout(() => quick.classList.add('hidden'), 5500);
+        }
+      }
+    }, { passive: true });
+    window.addEventListener('storage', (event) => {
+      if (event.key === STORAGE_KEY && event.newValue) {
+        try {
+          const incoming = JSON.parse(event.newValue);
+          const nextCount = (incoming.supportMessages || []).length;
+          if (nextCount > lastSupportCount) playTick();
+          lastSupportCount = nextCount;
+          state = incoming;
+          renderSupport(); renderBooks(); renderExamsList(); renderUserArea(); applySiteStatus();
+        } catch(e) {}
+      }
+    });
   </script>
 </body>
 </html>
